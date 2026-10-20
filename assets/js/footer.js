@@ -102,16 +102,33 @@
         look(e.clientX, e.clientY);
       });
     } else {
-      // touch devices: gentle idle left-right glance
+      // touch devices: gentle idle left-right glance, only while the eyes
+      // are on screen (no layout reads every 60ms for the rest of the page)
       var t = 0;
-      setInterval(function () {
-        t += 0.05;
-        var eye = eyes[0];
-        var rect = eye.getBoundingClientRect();
-        var cx = rect.left + rect.width / 2 + Math.sin(t) * 400;
-        var cy = rect.top + rect.height / 2;
-        look(cx, cy);
-      }, 60);
+      var glance = null;
+      function startGlance() {
+        if (glance) return;
+        glance = setInterval(function () {
+          t += 0.05;
+          var eye = eyes[0];
+          var rect = eye.getBoundingClientRect();
+          var cx = rect.left + rect.width / 2 + Math.sin(t) * 400;
+          var cy = rect.top + rect.height / 2;
+          look(cx, cy);
+        }, 60);
+      }
+      function stopGlance() {
+        clearInterval(glance);
+        glance = null;
+      }
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+          if (entries[0].isIntersecting) startGlance();
+          else stopGlance();
+        }).observe(eyes[0]);
+      } else {
+        startGlance();
+      }
 
       document.addEventListener('touchmove', function (e) {
         var touch = e.touches[0];

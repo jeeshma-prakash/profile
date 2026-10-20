@@ -37,6 +37,11 @@
         if (entry.isIntersecting) {
           observer.unobserve(entry.target);
           reveal(entry.target);
+        } else if (entry.boundingClientRect.bottom < 0) {
+          // already scrolled past (anchor jump, restored scroll position):
+          // show it in place so scrolling back up doesn't pop it in late
+          observer.unobserve(entry.target);
+          strip(entry.target);
         }
       });
     }, { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });

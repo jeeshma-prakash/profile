@@ -44,8 +44,17 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&family=Instrument+Serif:ital@0;1&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/home-premium.css">
+<!-- hero intro: hold the hero on its first frame until home-premium.js plays
+     it; the timeout is a safety net so the hero never stays hidden -->
+<script>
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('js-intro');
+    setTimeout(function () { document.documentElement.classList.add('intro-play'); }, 10000);
+  }
+</script>
 
 <script type="application/ld+json">
 {
@@ -92,7 +101,7 @@
       "@id": "https://blackboxlearning.in/#organization",
       "name": "Blackbox Learning",
       "url": "https://blackboxlearning.in/",
-      "description": "Edtech platform offering industry-ready courses, internships and career-focused training in software development, cybersecurity and AI.",
+      "description": "Kerala's AI academy offering hands-on, project-based training in Generative AI, Agentic AI and machine learning, with industry mentors and AI tools in every module.",
       "founder": { "@id": "https://jeeshma.prception.in/#person" },
       "sameAs": ["https://www.instagram.com/bbx.learning/"]
     },
@@ -114,7 +123,7 @@
           "name": "Who is Jeeshma Prakash?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Jeeshma Prakash is a web developer, UI/UX designer and entrepreneur based in Kerala, India. She is the co-founder of Blackbox Learning, an edtech platform, and a software developer at PRception, a product design and engineering studio."
+            "text": "Jeeshma Prakash is a web developer, UI/UX designer and entrepreneur based in Kerala, India. She is the co-founder of Blackbox Learning, a Generative AI academy, and a software developer at PRception, a product design and engineering studio."
           }
         },
         {
@@ -138,7 +147,7 @@
           "name": "What companies has Jeeshma Prakash founded or worked with?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "She co-founded Blackbox Learning, an edtech company offering industry-ready courses in software development, cybersecurity and AI. She also works as a software developer at PRception, a tech studio building digital products."
+            "text": "She co-founded Blackbox Learning, Kerala's AI academy offering hands-on training in Generative AI, Agentic AI and machine learning. She also works as a software developer at PRception, a tech studio building digital products."
           }
         },
         {
@@ -293,303 +302,277 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
   </a>
 
+  <!-- editorial corner meta -->
+  <div class="hero__meta hero__meta--right" aria-hidden="true">
+    <span class="hero__count">
+      <span class="hero__count-cur" id="heroCount"><span>01</span></span>
+      <span class="hero__count-sep"></span>
+      <span class="hero__count-total">04</span>
+    </span>
+    <span class="hero__meta-value" id="heroCountRole">Entrepreneur</span>
+    <span class="hero__scrollcue">Scroll <i></i></span>
+  </div>
+
   <div class="hero__fade" aria-hidden="true"></div>
  </div>
 </section>
 
-<!-- about me section -->
-<section class="about" id="about">
-  <div class="about__ring" aria-hidden="true"></div>
-  <div class="about__deco" aria-hidden="true">
-    <span class="deco about__spark about__spark--1">✦</span>
-    <span class="deco about__spark about__spark--2">✳</span>
-    <span class="deco about__spark about__spark--3">✺</span>
+<!-- about me section, two acts:
+     1. intro stage (sticky): picks up the hero's current accent colour, a
+        circle grows up out of the hero's CTA and floods the screen,
+        inverting the giant "Nice to meet you" type as it passes
+     2. a cream panel slides up over the stage with mini-me sitting on its
+        edge: open layout (no cards) for intro, photo, roles, toolkit, contact.
+     home-premium.js drives --p (stage progress) and --r (circle radius) -->
+<section class="about" id="about" aria-labelledby="aboutTitle">
+
+  <div class="about__intro" aria-hidden="true">
+    <div class="about__stage">
+      <div class="about__layer about__layer--base">
+        <span class="about__stage-label">(01) — About me</span>
+        <span class="about__big about__big--1">Nice to</span>
+        <span class="about__big about__big--2">meet you</span>
+        <span class="about__stage-cue">keep scrolling</span>
+      </div>
+      <div class="about__layer about__layer--burst">
+        <span class="about__stage-label">(01) — About me</span>
+        <span class="about__big about__big--1">Nice to</span>
+        <span class="about__big about__big--2">meet you</span>
+        <span class="about__stage-cue">keep scrolling</span>
+        <span class="about__float about__float--1 clay clay--gold">
+          <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M13.2 2.5 5.5 13h4.6l-1.3 8.5L16.5 10h-4.6l1.3-7.5z"/></svg>
+        </span>
+        <span class="about__float about__float--2 clay clay--pink">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7.5 3.5 12 8 16.5M16 7.5l4.5 4.5L16 16.5"/></svg>
+        </span>
+        <span class="about__float about__float--3 clay clay--lilac">
+          <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M6 3.5l12.5 9.2-5.7 1.1 2.6 5.8-2.6 1.1-2.6-5.7-4.2 4V3.5z"/></svg>
+        </span>
+      </div>
+    </div>
   </div>
 
-  <div class="about__masthead">
-    <h2 class="about__bigname">
-      <span class="about__bigname-line">Jeeshma</span>
-      <span class="about__bigname-line about__bigname-line--accent">Prakash</span>
-    </h2>
+  <div class="about__panel">
+    <img class="about__mini" src="assets/images/mini-me.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
 
-    <div class="about__top-row">
-      <div class="about__photo-col" data-reveal="pop">
-        <div class="about__photo-card">
-          <span class="about__tape about__tape--l" aria-hidden="true"></span>
-          <span class="about__tape about__tape--r" aria-hidden="true"></span>
+    <div class="about__wrap">
+
+      <div class="about__lead">
+        <div class="about__lead-text" data-reveal>
+          <span class="sec-label"><span class="sec-label__num">(01)</span><span class="sec-label__line"></span><span class="sec-label__text">About me</span></span>
+          <h2 class="about__title" id="aboutTitle">Hey, I'm <span>Jeeshma</span> <em>Prakash</em></h2>
+          <p class="about__bio">
+            Co-founder of <strong>Blackbox Learning</strong> and software developer at <strong>PRception</strong>,
+            working across the stack from interface design to backend architecture. I also take on independent
+            <strong>UI/UX design</strong> and <strong>content creation</strong> projects, with a focus on building
+            products that are functional, polished, and genuinely enjoyable to use.
+          </p>
+          <span class="about__scribble" aria-hidden="true">that's the short version ↴</span>
+        </div>
+
+        <figure class="about__portrait reveal-delay-sm" data-reveal="pop">
           <img src="assets/images/me.webp" alt="Jeeshma Prakash, web developer and UI/UX designer based in Kerala, India" class="about__photo" loading="lazy" decoding="async">
-        </div>
-        <div class="about__tag">
-          <svg class="about__tag-arrow" viewBox="0 0 90 60" fill="none" aria-hidden="true">
-            <path d="M4 6c10 30 30 44 55 40" stroke="#ee4d1f" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 9"/>
-            <path d="M50 40 66 47 61 30" stroke="#ee4d1f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <span>that's me</span>
-        </div>
+          <figcaption class="about__photo-tag">Jeeshma, in real life</figcaption>
+        </figure>
       </div>
 
-      <div class="about__intro-card reveal-delay-md" data-reveal="right">
-        <p class="about__hello">Hello <span class="about__wave">👋</span> I'm</p>
-        <p class="about__bio">
-          Co-founder of <strong>Blackbox Learning</strong> and software developer at <strong>PRception</strong>,
-          working across the stack from interface design to backend architecture. I also take on independent
-          <strong>UI/UX design</strong> and <strong>content creation</strong> projects, with a focus on building
-          products that are functional, polished, and genuinely enjoyable to use.
-        </p>
-        <div class="about__mail-row">
-          <a class="about__mail" href="mailto:jeeshma@blackboxlearning.in">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg>
-            jeeshma@blackboxlearning.in
+      <ol class="about__roles">
+        <li class="about__role" data-reveal>
+          <span class="about__role-icon clay clay--orange" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c2.8 1.9 4 5 4 8.1L12 15l-4-3.9C8 8 9.2 4.9 12 3z"/><circle cx="12" cy="9" r="1.6"/><path d="M8.6 16.2 7.2 20M15.4 16.2l1.4 3.8M12 16.5V21"/></svg>
+          </span>
+          <h3 class="about__role-title">Co-founder</h3>
+          <p class="about__role-org">Blackbox Learning</p>
+        </li>
+        <li class="about__role reveal-delay-sm" data-reveal>
+          <span class="about__role-icon clay clay--sky" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7.5 3.5 12 8 16.5M16 7.5l4.5 4.5L16 16.5"/></svg>
+          </span>
+          <h3 class="about__role-title">Software Developer</h3>
+          <p class="about__role-org">PRception</p>
+        </li>
+        <li class="about__role reveal-delay-md" data-reveal>
+          <span class="about__role-icon clay clay--pink" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M6 3.5l12.5 9.2-5.7 1.1 2.6 5.8-2.6 1.1-2.6-5.7-4.2 4V3.5z"/></svg>
+          </span>
+          <h3 class="about__role-title">UI/UX Design</h3>
+          <p class="about__role-org">Independent</p>
+        </li>
+        <li class="about__role reveal-delay-lg" data-reveal>
+          <span class="about__role-icon clay clay--gold" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7" width="17" height="13" rx="3"/><circle cx="12" cy="13.3" r="3.6"/><path d="M8.5 7 10 4.5h4L15.5 7"/></svg>
+          </span>
+          <h3 class="about__role-title">Content Creation</h3>
+          <p class="about__role-org">Independent</p>
+        </li>
+      </ol>
+
+      <div class="about__toolkit" data-reveal>
+        <h3 class="about__label">My toolkit <span>13 tools</span></h3>
+        <ul class="about__tools">
+            <li class="about__chip about__chip--html"><span class="about__chip-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 3.5h16l-1.45 15.2L12 21l-6.55-2.3L4 3.5z" fill="#fff" opacity="0.14"/><path d="M4 3.5h16l-1.45 15.2L12 21l-6.55-2.3L4 3.5z" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/><text x="12" y="15.5" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="700" font-size="8" fill="#fff">5</text></svg></span>HTML5</li>
+            <li class="about__chip about__chip--css"><span class="about__chip-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 3.5h16l-1.45 15.2L12 21l-6.55-2.3L4 3.5z" fill="#fff" opacity="0.14"/><path d="M4 3.5h16l-1.45 15.2L12 21l-6.55-2.3L4 3.5z" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/><text x="12" y="15.5" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="700" font-size="8" fill="#fff">3</text></svg></span>CSS3</li>
+            <li class="about__chip about__chip--js"><span class="about__chip-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="18" y="18" text-anchor="end" font-family="Poppins, sans-serif" font-weight="700" font-size="9.5" fill="#1c1c1c">JS</text></svg></span>JavaScript</li>
+            <li class="about__chip about__chip--bootstrap"><span class="about__chip-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5h5.2c1.9 0 3.1 1 3.1 2.7 0 1.3-.8 2.1-1.7 2.4.9.3 2 1.1 2 2.7 0 1.9-1.3 3-3.4 3H8v-10.8z"/><path d="M8 10.6h4.9M8 15.4h5.3"/></svg></span>Bootstrap</li>
+            <li class="about__chip about__chip--tailwind"><span class="about__chip-icon"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M7 10.2c.7-2.8 2.4-4.2 5-4.2 3.5 0 3.9 2.6 5.6 3 -0.7 2.8-2.4 4.2-5 4.2-3.5 0-3.9-2.6-5.6-3z"/><path d="M2 15.2c.7-2.8 2.4-4.2 5-4.2 3.5 0 3.9 2.6 5.6 3-0.7 2.8-2.4 4.2-5 4.2-3.5 0-3.9-2.6-5.6-3z"/></svg></span>Tailwind</li>
+            <li class="about__chip about__chip--react"><span class="about__chip-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#61dafb" stroke-width="1.1" aria-hidden="true"> <circle cx="12" cy="12" r="1.9" fill="#61dafb" stroke="none"/> <ellipse cx="12" cy="12" rx="9" ry="3.6"/> <ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)"/> <ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(120 12 12)"/> </svg></span>React</li>
+            <li class="about__chip about__chip--gsap"><span class="about__chip-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="16.5" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="700" font-size="10" fill="#1c3d00">GS</text></svg></span>GSAP</li>
+            <li class="about__chip about__chip--threejs"><span class="about__chip-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 20 8v8l-8 4.5-8-4.5V8l8-4.5z"/><path d="M12 3.5v17M4 8l8 4.5 8-4.5"/></svg></span>Three.js</li>
+            <li class="about__chip about__chip--mongodb"><span class="about__chip-icon"><svg viewBox="0 0 24 24" fill="#47a248" aria-hidden="true"><path d="M12 3c2.4 3 3.6 6 3.6 9 0 3.4-1.6 6.2-3.6 9-2-2.8-3.6-5.6-3.6-9 0-3 1.2-6 3.6-9z"/><path d="M12 12v9" stroke="#2e7031" stroke-width="1"/></svg></span>MongoDB</li>
+            <li class="about__chip about__chip--python"><span class="about__chip-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="16" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="700" font-size="9" fill="#fff">Py</text></svg></span>Python</li>
+            <li class="about__chip about__chip--django"><span class="about__chip-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="16" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="700" font-size="9" fill="#fff">Dj</text></svg></span>Django</li>
+            <li class="about__chip about__chip--aws"><span class="about__chip-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="13.5" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="700" font-size="7.5" fill="#ff9900">aws</text><path d="M6 16c3 1.6 9 1.6 12 0" stroke="#ff9900" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg></span>AWS</li>
+            <li class="about__chip about__chip--figma"><span class="about__chip-icon"><svg viewBox="0 0 24 24" aria-hidden="true"> <path d="M9 3h3v6H9a3 3 0 1 1 0-6z" fill="#a259ff"/> <path d="M12 3h3a3 3 0 1 1 0 6h-3V3z" fill="#f24e1e"/> <path d="M12 9h3a3 3 0 1 1-3 3V9z" fill="#1abcfe"/> <path d="M9 9h3v6H9a3 3 0 1 1 0-6z" fill="#0acf83"/> <circle cx="9" cy="18" r="3" fill="#ff7262"/> </svg></span>Figma</li>
+        </ul>
+      </div>
+
+      <div class="about__outro" data-reveal>
+        <p class="about__outro-title">Got an idea? <em>Say hello.</em></p>
+        <div class="about__outro-links">
+          <a class="about__mail" href="mailto:jeeshma@blackboxlearning.in">jeeshma@blackboxlearning.in
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
           </a>
-          <a class="about__mail" href="mailto:jeeshma@prception.in">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg>
-            jeeshma@prception.in
+          <a class="about__mail" href="mailto:jeeshma@prception.in">jeeshma@prception.in
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+          <a class="about__start" href="#contact"><span class="about__status-dot" aria-hidden="true"></span>Available for new projects, start one
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
           </a>
         </div>
       </div>
-    </div>
-  </div>
 
-  <div class="about__ticker" data-reveal>
-    <p class="about__ticker-label">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 20 8l-8 4.5L4 8l8-4.5z"/><path d="M4 12l8 4.5 8-4.5M4 16l8 4.5 8-4.5"/></svg>
-      Tech Stack
-    </p>
-    <div class="about__ticker-track">
-      <div class="about__ticker-row">
-
-        <div class="about__ticker-item">
-          <span class="about__stack-icon about__stack-icon--html">
-            <svg viewBox="0 0 24 24" fill="none"><path d="M4 3.5h16l-1.45 15.2L12 21l-6.55-2.3L4 3.5z" fill="#fff" opacity="0.14"/><path d="M4 3.5h16l-1.45 15.2L12 21l-6.55-2.3L4 3.5z" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/><text x="12" y="15.5" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="700" font-size="8" fill="#fff">5</text></svg>
-          </span>
-          <span class="about__ticker-name">HTML5</span>
-        </div>
-
-        <div class="about__ticker-item">
-          <span class="about__stack-icon about__stack-icon--css">
-            <svg viewBox="0 0 24 24" fill="none"><path d="M4 3.5h16l-1.45 15.2L12 21l-6.55-2.3L4 3.5z" fill="#fff" opacity="0.14"/><path d="M4 3.5h16l-1.45 15.2L12 21l-6.55-2.3L4 3.5z" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/><text x="12" y="15.5" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="700" font-size="8" fill="#fff">3</text></svg>
-          </span>
-          <span class="about__ticker-name">CSS3</span>
-        </div>
-
-        <div class="about__ticker-item">
-          <span class="about__stack-icon about__stack-icon--js">
-            <svg viewBox="0 0 24 24"><text x="18" y="18" text-anchor="end" font-family="Poppins, sans-serif" font-weight="700" font-size="9.5" fill="#1c1c1c">JS</text></svg>
-          </span>
-          <span class="about__ticker-name">JavaScript</span>
-        </div>
-
-        <div class="about__ticker-item">
-          <span class="about__stack-icon about__stack-icon--bootstrap">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5h5.2c1.9 0 3.1 1 3.1 2.7 0 1.3-.8 2.1-1.7 2.4.9.3 2 1.1 2 2.7 0 1.9-1.3 3-3.4 3H8v-10.8z"/><path d="M8 10.6h4.9M8 15.4h5.3"/></svg>
-          </span>
-          <span class="about__ticker-name">Bootstrap</span>
-        </div>
-
-        <div class="about__ticker-item">
-          <span class="about__stack-icon about__stack-icon--tailwind">
-            <svg viewBox="0 0 24 24" fill="#fff"><path d="M7 10.2c.7-2.8 2.4-4.2 5-4.2 3.5 0 3.9 2.6 5.6 3 -0.7 2.8-2.4 4.2-5 4.2-3.5 0-3.9-2.6-5.6-3z"/><path d="M2 15.2c.7-2.8 2.4-4.2 5-4.2 3.5 0 3.9 2.6 5.6 3-0.7 2.8-2.4 4.2-5 4.2-3.5 0-3.9-2.6-5.6-3z"/></svg>
-          </span>
-          <span class="about__ticker-name">Tailwind</span>
-        </div>
-
-        <div class="about__ticker-item">
-          <span class="about__stack-icon about__stack-icon--react">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#61dafb" stroke-width="1.1">
-              <circle cx="12" cy="12" r="1.9" fill="#61dafb" stroke="none"/>
-              <ellipse cx="12" cy="12" rx="9" ry="3.6"/>
-              <ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)"/>
-              <ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(120 12 12)"/>
-            </svg>
-          </span>
-          <span class="about__ticker-name">React</span>
-        </div>
-
-        <div class="about__ticker-item">
-          <span class="about__stack-icon about__stack-icon--nextjs">
-            <svg viewBox="0 0 24 24"><text x="12" y="16.5" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="700" font-size="11" fill="#fff">N</text></svg>
-          </span>
-          <span class="about__ticker-name">Next.js</span>
-        </div>
-
-        <div class="about__ticker-item">
-          <span class="about__stack-icon about__stack-icon--gsap">
-            <svg viewBox="0 0 24 24"><text x="12" y="16.5" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="700" font-size="10" fill="#1c3d00">GS</text></svg>
-          </span>
-          <span class="about__ticker-name">GSAP</span>
-        </div>
-
-        <div class="about__ticker-item">
-          <span class="about__stack-icon about__stack-icon--threejs">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"><path d="M12 3.5 20 8v8l-8 4.5-8-4.5V8l8-4.5z"/><path d="M12 3.5v17M4 8l8 4.5 8-4.5"/></svg>
-          </span>
-          <span class="about__ticker-name">Three.js</span>
-        </div>
-
-        <div class="about__ticker-item">
-          <span class="about__stack-icon about__stack-icon--nodejs">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"><path d="M12 3 20 7.5v9L12 21 4 16.5v-9L12 3z"/><circle cx="12" cy="12" r="1.6" fill="#fff" stroke="none"/></svg>
-          </span>
-          <span class="about__ticker-name">Node.js</span>
-        </div>
-
-        <div class="about__ticker-item">
-          <span class="about__stack-icon about__stack-icon--express">
-            <svg viewBox="0 0 24 24"><text x="12" y="16" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="700" font-style="italic" font-size="9.5" fill="#fff">ex</text></svg>
-          </span>
-          <span class="about__ticker-name">Express</span>
-        </div>
-
-        <div class="about__ticker-item">
-          <span class="about__stack-icon about__stack-icon--mongodb">
-            <svg viewBox="0 0 24 24" fill="#47a248"><path d="M12 3c2.4 3 3.6 6 3.6 9 0 3.4-1.6 6.2-3.6 9-2-2.8-3.6-5.6-3.6-9 0-3 1.2-6 3.6-9z"/><path d="M12 12v9" stroke="#2e7031" stroke-width="1"/></svg>
-          </span>
-          <span class="about__ticker-name">MongoDB</span>
-        </div>
-
-        <div class="about__ticker-item">
-          <span class="about__stack-icon about__stack-icon--python">
-            <svg viewBox="0 0 24 24"><text x="12" y="16" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="700" font-size="9" fill="#fff">Py</text></svg>
-          </span>
-          <span class="about__ticker-name">Python</span>
-        </div>
-
-        <div class="about__ticker-item">
-          <span class="about__stack-icon about__stack-icon--django">
-            <svg viewBox="0 0 24 24"><text x="12" y="16" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="700" font-size="9" fill="#fff">Dj</text></svg>
-          </span>
-          <span class="about__ticker-name">Django</span>
-        </div>
-
-        <div class="about__ticker-item">
-          <span class="about__stack-icon about__stack-icon--aws">
-            <svg viewBox="0 0 24 24"><text x="12" y="13.5" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="700" font-size="7.5" fill="#ff9900">aws</text><path d="M6 16c3 1.6 9 1.6 12 0" stroke="#ff9900" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg>
-          </span>
-          <span class="about__ticker-name">AWS</span>
-        </div>
-
-        <div class="about__ticker-item">
-          <span class="about__stack-icon about__stack-icon--figma">
-            <svg viewBox="0 0 24 24">
-              <path d="M9 3h3v6H9a3 3 0 1 1 0-6z" fill="#a259ff"/>
-              <path d="M12 3h3a3 3 0 1 1 0 6h-3V3z" fill="#f24e1e"/>
-              <path d="M12 9h3a3 3 0 1 1-3 3V9z" fill="#1abcfe"/>
-              <path d="M9 9h3v6H9a3 3 0 1 1 0-6z" fill="#0acf83"/>
-              <circle cx="9" cy="18" r="3" fill="#ff7262"/>
-            </svg>
-          </span>
-          <span class="about__ticker-name">Figma</span>
-        </div>
-
-      </div>
     </div>
   </div>
 </section>
 
-<!-- companies section: two spotlight rows, one per venture. Each row's
-     panel background echoes the photo's own studio backdrop (warm cream
-     for Blackbox, dark teal for PRception) and a mask-image feathers the
-     photo edges so it blends into the panel instead of sitting in a box -->
-<section class="companies" id="companies">
-  <div class="companies__head" data-reveal>
-    <span class="companies__kicker">what I've built</span>
-    <h2 class="companies__title">Companies I Run</h2>
-  </div>
+<!-- ventures section: an editorial index of the companies I run. Each
+     venture is a numbered chapter: a giant outlined name drifts sideways
+     with scroll behind a framed photo (inner parallax + spinning logo seal).
+     The section's palette morphs from cream to deep teal as PRception
+     reaches mid-viewport (home-premium.js sets data-theme on the section) -->
+<section class="ventures" id="companies" data-theme="light" aria-labelledby="venturesTitle">
+  <header class="ventures__head">
+    <span class="sec-label"><span class="sec-label__num">(02)</span><span class="sec-label__line"></span><span class="sec-label__text">Ventures</span></span>
+    <h2 class="ventures__title" id="venturesTitle">Companies I Run</h2>
+    <p class="ventures__lede" data-reveal>Two companies, one obsession: turning <em>ideas</em> into things people actually use.</p>
+  </header>
 
-  <!-- sticky stack: blackbox pins in place while prception slides up over it on scroll -->
-  <div class="companies__stack">
-  <div class="companies__pin">
-  <div class="companies__row companies__row--blackbox" data-reveal="pop">
-    <div class="companies__deco" aria-hidden="true">
-      <span class="deco companies__spark companies__spark--1">✦</span>
-      <span class="deco companies__spark companies__spark--2">✳</span>
-    </div>
-    <div class="companies__bgtext" aria-hidden="true">
-      <img src="assets/images/LOGO/BBX TM Logo.webp" alt="" class="companies__bgtext-logo" loading="lazy" decoding="async">
-    </div>
+  <ol class="ventures__list">
+    <li class="venture venture--bbx" data-theme="light">
+      <div class="venture__ghost" aria-hidden="true">
+        <div class="venture__ghost-track" data-dir="1">Blackbox Learning <i>✦</i> Blackbox Learning <i>✦</i> Blackbox Learning <i>✦</i></div>
+      </div>
 
-    <div class="companies__media">
-      <img src="assets/images/BLACKBOX.webp" alt="Blackbox Learning mascot and team celebrating" class="companies__img" loading="lazy" decoding="async">
-      <span class="companies__stamp">
-        <img src="assets/images/LOGO/BBX SMALL LOGO.webp" alt="Blackbox Learning logo" loading="lazy" decoding="async">
-      </span>
-    </div>
+      <div class="venture__bar" data-reveal>
+        <span class="venture__num">01</span>
+        <span class="venture__role">Co-Founder</span>
+        <span class="venture__field">GenAI Academy</span>
+        <span class="venture__url">blackboxlearning.in</span>
+      </div>
 
-    <div class="companies__content">
-      <span class="companies__badge clay clay--orange">Co-Founder</span>
-      <h3 class="companies__name">Blackbox <span class="companies__name-accent">Learning</span></h3>
-      <p class="companies__text">
-        Blackbox Learning is a modern edtech platform dedicated to helping students build
-        industry-ready skills through practical, hands-on learning. We offer expert-led courses,
-        real-world projects, internships, and career-focused training in software development,
-        cybersecurity, AI, and emerging technologies to bridge the gap between education and employment.
-      </p>
-      <div class="companies__actions">
-        <a class="companies__link companies__link--orange" href="https://blackboxlearning.in/" target="_blank" rel="noopener">
-          Visit Blackbox Learning
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
-        </a>
-        <div class="companies__socials">
-          <a class="companies__social-icon social__card-icon--insta" href="https://www.instagram.com/bbx.learning/" target="_blank" rel="noopener" aria-label="Blackbox Learning on Instagram">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.5" fill="currentColor"/></svg>
+      <div class="venture__grid">
+        <div class="venture__media">
+          <a class="venture__frame" href="https://blackboxlearning.in/" target="_blank" rel="noopener" tabindex="-1">
+            <img src="assets/images/BLACKBOX.webp" alt="Blackbox Learning mascot and team celebrating" loading="lazy" decoding="async">
           </a>
-          <a class="companies__social-icon clay clay--whatsapp" href="https://wa.me/916235574026?text=Hi%21%20I%27d%20like%20to%20know%20more%20about%20Blackbox%20Learning." target="_blank" rel="noopener" aria-label="Chat with Blackbox Learning on WhatsApp">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1-.2-.1-1-.4-2-1.2-.7-.6-1.2-1.4-1.4-1.6-.1-.2 0-.4.1-.5l.4-.4c.1-.1.2-.3.3-.4.1-.1 0-.3 0-.4s-.6-1.4-.8-2c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2 1 2.4c.1.1 1.7 2.6 4.1 3.6.6.2 1 .4 1.4.5.6.2 1.1.1 1.5.1.5-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1l-.4-.2Z"/></svg>
-          </a>
+          <span class="venture__seal" aria-hidden="true" data-reveal="pop">
+            <svg class="venture__seal-ring" viewBox="0 0 120 120"><defs><path id="sealPathBbx" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text><textPath href="#sealPathBbx" textLength="287" lengthAdjust="spacing">Blackbox Learning ✦ Co-Founder ✦</textPath></text></svg>
+            <img src="assets/images/LOGO/BBX SMALL LOGO.webp" alt="" class="venture__seal-logo" loading="lazy" decoding="async">
+          </span>
+        </div>
+
+        <div class="venture__body" data-reveal>
+          <h3 class="venture__name">Blackbox <em>Learning</em></h3>
+          <p class="venture__text">
+            Blackbox Learning is Kerala's AI academy, built to get learners hired in the age of
+            Generative AI. Students go hands-on with GenAI, Agentic AI and machine learning through
+            real projects and industry mentors, with AI tools woven into every module. We started
+            with what the job actually demands, then worked back to the syllabus.
+          </p>
+          <ul class="venture__tags" aria-label="Focus areas">
+            <li>Generative AI</li>
+            <li>Agentic AI</li>
+            <li>Machine Learning</li>
+            <li>AI Tools</li>
+          </ul>
+          <div class="venture__actions">
+            <a class="venture__cta" href="https://blackboxlearning.in/" target="_blank" rel="noopener">
+              <span class="venture__cta-label"><span data-text="Visit Blackbox Learning">Visit Blackbox Learning</span></span>
+              <span class="venture__cta-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+            </a>
+            <div class="venture__socials">
+              <a class="venture__social venture__social--insta" href="https://www.instagram.com/bbx.learning/" target="_blank" rel="noopener" aria-label="Blackbox Learning on Instagram">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.5" fill="currentColor"/></svg>
+              </a>
+              <a class="venture__social venture__social--wa" href="https://wa.me/916235574026?text=Hi%21%20I%27d%20like%20to%20know%20more%20about%20Blackbox%20Learning." target="_blank" rel="noopener" aria-label="Chat with Blackbox Learning on WhatsApp">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1-.2-.1-1-.4-2-1.2-.7-.6-1.2-1.4-1.4-1.6-.1-.2 0-.4.1-.5l.4-.4c.1-.1.2-.3.3-.4.1-.1 0-.3 0-.4s-.6-1.4-.8-2c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2 1 2.4c.1.1 1.7 2.6 4.1 3.6.6.2 1 .4 1.4.5.6.2 1.1.1 1.5.1.5-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1l-.4-.2Z"/></svg>
+              </a>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
-  </div>
-  </div>
+    </li>
 
-  <div class="companies__pin">
-  <div class="companies__row companies__row--prception reveal-delay-md" data-reveal="pop">
-    <div class="companies__deco" aria-hidden="true">
-      <span class="deco companies__spark companies__spark--3">✺</span>
-      <span class="deco companies__spark companies__spark--4">✦</span>
-    </div>
-    <div class="companies__bgtext" aria-hidden="true">
-      <img src="assets/images/LOGO/PRception Tm.webp" alt="" class="companies__bgtext-logo" loading="lazy" decoding="async">
-    </div>
+    <li class="venture venture--prc venture--flip" data-theme="dark">
+      <div class="venture__ghost" aria-hidden="true">
+        <div class="venture__ghost-track" data-dir="-1">PRception <i>✦</i> PRception <i>✦</i> PRception <i>✦</i> PRception <i>✦</i></div>
+      </div>
 
-    <div class="companies__content">
-      <span class="companies__badge clay clay--sky">Software Developer</span>
-      <h3 class="companies__name companies__name--light">PRception</h3>
-      <p class="companies__text companies__text--light">
-        PRception is a forward-thinking tech studio building digital products and experiences
-        at the edge of design and engineering. From polished interfaces to resilient backend
-        systems, we craft software that feels as sharp as it performs.
-      </p>
-      <div class="companies__actions">
-        <a class="companies__link companies__link--teal" href="https://prception.in/" target="_blank" rel="noopener">
-          Visit PRception
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
-        </a>
-        <div class="companies__socials">
-          <a class="companies__social-icon social__card-icon--insta" href="https://www.instagram.com/prception.in/" target="_blank" rel="noopener" aria-label="PRception on Instagram">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.5" fill="currentColor"/></svg>
+      <div class="venture__bar" data-reveal>
+        <span class="venture__num">02</span>
+        <span class="venture__role">Software Developer</span>
+        <span class="venture__field">Tech Studio</span>
+        <span class="venture__url">prception.in</span>
+      </div>
+
+      <div class="venture__grid">
+        <div class="venture__media">
+          <a class="venture__frame" href="https://prception.in/" target="_blank" rel="noopener" tabindex="-1">
+            <img src="assets/images/PRCEPTION.webp" alt="Jeeshma leaning on a glowing PRception logo" loading="lazy" decoding="async">
           </a>
-          <a class="companies__social-icon clay clay--whatsapp" href="https://wa.me/916235574026?text=Hi%21%20I%27d%20like%20to%20know%20more%20about%20PRception." target="_blank" rel="noopener" aria-label="Chat with PRception on WhatsApp">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1-.2-.1-1-.4-2-1.2-.7-.6-1.2-1.4-1.4-1.6-.1-.2 0-.4.1-.5l.4-.4c.1-.1.2-.3.3-.4.1-.1 0-.3 0-.4s-.6-1.4-.8-2c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2 1 2.4c.1.1 1.7 2.6 4.1 3.6.6.2 1 .4 1.4.5.6.2 1.1.1 1.5.1.5-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1l-.4-.2Z"/></svg>
-          </a>
+          <span class="venture__seal" aria-hidden="true" data-reveal="pop">
+            <svg class="venture__seal-ring" viewBox="0 0 120 120"><defs><path id="sealPathPrc" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text><textPath href="#sealPathPrc" textLength="287" lengthAdjust="spacing">PRception ✦ Software Developer ✦</textPath></text></svg>
+            <img src="assets/images/LOGO/Prception small logo.webp" alt="" class="venture__seal-logo" loading="lazy" decoding="async">
+          </span>
+        </div>
+
+        <div class="venture__body" data-reveal>
+          <h3 class="venture__name">PR<em>ception</em></h3>
+          <p class="venture__text">
+            PRception is a forward-thinking tech studio building digital products and experiences
+            at the edge of design and engineering. From polished interfaces to resilient backend
+            systems, we craft software that feels as sharp as it performs.
+          </p>
+          <ul class="venture__tags" aria-label="Focus areas">
+            <li>Digital Products</li>
+            <li>Interfaces</li>
+            <li>Backend Systems</li>
+          </ul>
+          <div class="venture__actions">
+            <a class="venture__cta" href="https://prception.in/" target="_blank" rel="noopener">
+              <span class="venture__cta-label"><span data-text="Visit PRception">Visit PRception</span></span>
+              <span class="venture__cta-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+            </a>
+            <div class="venture__socials">
+              <a class="venture__social venture__social--insta" href="https://www.instagram.com/prception.in/" target="_blank" rel="noopener" aria-label="PRception on Instagram">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.5" fill="currentColor"/></svg>
+              </a>
+              <a class="venture__social venture__social--wa" href="https://wa.me/916235574026?text=Hi%21%20I%27d%20like%20to%20know%20more%20about%20PRception." target="_blank" rel="noopener" aria-label="Chat with PRception on WhatsApp">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1-.2-.1-1-.4-2-1.2-.7-.6-1.2-1.4-1.4-1.6-.1-.2 0-.4.1-.5l.4-.4c.1-.1.2-.3.3-.4.1-.1 0-.3 0-.4s-.6-1.4-.8-2c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2 1 2.4c.1.1 1.7 2.6 4.1 3.6.6.2 1 .4 1.4.5.6.2 1.1.1 1.5.1.5-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1l-.4-.2Z"/></svg>
+              </a>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
-
-    <div class="companies__media">
-      <img src="assets/images/PRCEPTION.webp" alt="PRception brand visual" class="companies__img" loading="lazy" decoding="async">
-      <span class="companies__stamp">
-        <img src="assets/images/LOGO/Prception small logo.webp" alt="PRception logo" loading="lazy" decoding="async">
-      </span>
-    </div>
-  </div>
-  </div>
-  </div>
+    </li>
+  </ol>
 </section>
 
-<!-- socialmedia section -->
+<!-- socialmedia section: pinned horizontal rail of poster cards. Vertical
+     scroll drives the track sideways; cards ride a shallow arc and lean with
+     scroll speed (social-scroll.js), on every screen size. -->
 <section class="social" id="social">
-  <div class="social__pin" id="socialPin">
+  <div class="social__stage">
     <div class="social__ring" aria-hidden="true"></div>
     <div class="social__deco" aria-hidden="true">
       <span class="deco social__spark social__spark--1">✦</span>
@@ -597,84 +580,123 @@
       <span class="deco social__spark social__spark--3">✺</span>
     </div>
 
-    <div class="social__head" data-reveal>
-      <p class="social__kicker">say hey on</p>
-      <h2 class="social__title">Find me online</h2>
-      <span class="social__swipe">scroll to explore <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+    <div class="social__bar">
+      <span class="sec-label"><span class="sec-label__num">(03)</span><span class="sec-label__line"></span><span class="sec-label__text">Socials</span></span>
+      <div class="social__progress" aria-hidden="true">
+        <span class="social__count"><b id="socialCount">01</b> / 05</span>
+        <span class="social__progress-track"><span class="social__progress-fill" id="socialFill"></span></span>
+      </div>
     </div>
 
     <div class="social__viewport" id="socialViewport">
       <div class="social__track" id="socialTrack">
 
-      <a class="social__card social__card--insta" data-reveal="pop" href="https://www.instagram.com/itsjeeshma/" target="_blank" rel="noopener">
-        <span class="social__card-icon social__card-icon--insta">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.5" fill="currentColor"/></svg>
-        </span>
-        <div class="social__card-body">
-          <h3 class="social__card-title">Instagram</h3>
-          <p class="social__card-text">Behind-the-scenes moments, reels &amp; daily doodles.</p>
-          <span class="social__card-link">
-            Follow along
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
-          </span>
+        <div class="social__intro">
+          <p class="social__kicker">say hey on</p>
+          <h2 class="social__heading">Find me <em>online</em></h2>
+          <p class="social__text">Five corners of the internet, one me. Pick a feed and come say hi.</p>
+          <span class="social__hint"><i></i>Scroll to explore</span>
         </div>
-      </a>
 
-      <a class="social__card social__card--fb reveal-delay-md" data-reveal="pop" href="https://www.facebook.com/share/1DQCPrryQC/" target="_blank" rel="noopener">
-        <span class="social__card-icon clay clay--sky">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14.5 21v-8.4h2.8l.4-3.3h-3.2V7.1c0-.95.26-1.6 1.63-1.6h1.74V2.56C17.6 2.46 16.5 2.4 15.2 2.4c-2.7 0-4.55 1.65-4.55 4.68v2.28H7.85v3.3h2.8V21h3.85z"/></svg>
-        </span>
-        <div class="social__card-body">
-          <h3 class="social__card-title">Facebook</h3>
-          <p class="social__card-text">Updates, announcements &amp; a peek into the journey.</p>
-          <span class="social__card-link">
-            Give a like
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
-          </span>
+        <div class="social__slide">
+          <a class="social__card social__card--insta" href="https://www.instagram.com/itsjeeshma/" target="_blank" rel="noopener">
+            <span class="social__card-top"><span class="social__num">01</span><span class="social__tag">Reels · Stories</span></span>
+            <span class="social__art" aria-hidden="true">
+              <span class="social__orbit"><i></i></span>
+              <span class="social__spin">
+                <span class="social__icon social__icon--insta">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.5" fill="currentColor"/></svg>
+                </span>
+              </span>
+            </span>
+            <span class="social__body">
+              <span class="social__name">Instagram</span>
+              <span class="social__handle">@itsjeeshma</span>
+              <span class="social__desc">Behind-the-scenes moments, reels &amp; daily doodles.</span>
+            </span>
+            <span class="social__cta">Follow along<span class="social__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span></span>
+          </a>
         </div>
-      </a>
 
-      <a class="social__card social__card--threads" data-reveal="pop" href="https://www.threads.com/@itsjeeshma" target="_blank" rel="noopener">
-        <span class="social__card-icon clay clay--threads">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c4.5 0 7 2.6 7 6.4 0 2.8-1.3 4.6-3.4 5.4 1 .4 1.7 1.1 1.7 2.2 0 1.9-2 3-4.6 3-3.7 0-6.2-1.7-6.6-4.9"/><path d="M9 9.2c.4-1.7 1.7-2.6 3.4-2.6 2.3 0 3.6 1.4 3.6 3.6 0 2.5-1.6 3.8-4 3.8-1.7 0-2.9-.6-3.3-1.9"/></svg>
-        </span>
-        <div class="social__card-body">
-          <h3 class="social__card-title">Threads</h3>
-          <p class="social__card-text">Quick takes, candid thoughts &amp; the odd hot take.</p>
-          <span class="social__card-link">
-            Join the chat
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
-          </span>
+        <div class="social__slide">
+          <a class="social__card social__card--fb" href="https://www.facebook.com/share/1DQCPrryQC/" target="_blank" rel="noopener">
+            <span class="social__card-top"><span class="social__num">02</span><span class="social__tag">Updates</span></span>
+            <span class="social__art" aria-hidden="true">
+              <span class="social__orbit"><i></i></span>
+              <span class="social__spin">
+                <span class="social__icon clay clay--sky">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14.5 21v-8.4h2.8l.4-3.3h-3.2V7.1c0-.95.26-1.6 1.63-1.6h1.74V2.56C17.6 2.46 16.5 2.4 15.2 2.4c-2.7 0-4.55 1.65-4.55 4.68v2.28H7.85v3.3h2.8V21h3.85z"/></svg>
+                </span>
+              </span>
+            </span>
+            <span class="social__body">
+              <span class="social__name">Facebook</span>
+              <span class="social__handle">Jeeshma Prakash S</span>
+              <span class="social__desc">Updates, announcements &amp; a peek into the journey.</span>
+            </span>
+            <span class="social__cta">Give a like<span class="social__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span></span>
+          </a>
         </div>
-      </a>
 
-      <a class="social__card social__card--yt" data-reveal="pop" href="https://youtube.com/@itsjeeshma" target="_blank" rel="noopener">
-        <span class="social__card-icon clay clay--red">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2c-.28-1.04-1.09-1.85-2.13-2.13C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.37.52C1.59 4.35.78 5.16.5 6.2 0 8.07 0 12 0 12s0 3.93.5 5.8c.28 1.04 1.09 1.85 2.13 2.13 1.87.52 9.37.52 9.37.52s7.5 0 9.37-.52c1.04-.28 1.85-1.09 2.13-2.13.5-1.87.5-5.8.5-5.8s0-3.93-.5-5.8zM9.6 15.6V8.4L15.8 12l-6.2 3.6z"/></svg>
-        </span>
-        <div class="social__card-body">
-          <h3 class="social__card-title">YouTube</h3>
-          <p class="social__card-text">Longer stories, tutorials &amp; behind-the-scenes vlogs.</p>
-          <span class="social__card-link">
-            Watch now
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
-          </span>
+        <div class="social__slide">
+          <a class="social__card social__card--threads" href="https://www.threads.com/@itsjeeshma" target="_blank" rel="noopener">
+            <span class="social__card-top"><span class="social__num">03</span><span class="social__tag">Hot takes</span></span>
+            <span class="social__art" aria-hidden="true">
+              <span class="social__orbit"><i></i></span>
+              <span class="social__spin">
+                <span class="social__icon clay clay--threads">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c4.5 0 7 2.6 7 6.4 0 2.8-1.3 4.6-3.4 5.4 1 .4 1.7 1.1 1.7 2.2 0 1.9-2 3-4.6 3-3.7 0-6.2-1.7-6.6-4.9"/><path d="M9 9.2c.4-1.7 1.7-2.6 3.4-2.6 2.3 0 3.6 1.4 3.6 3.6 0 2.5-1.6 3.8-4 3.8-1.7 0-2.9-.6-3.3-1.9"/></svg>
+                </span>
+              </span>
+            </span>
+            <span class="social__body">
+              <span class="social__name">Threads</span>
+              <span class="social__handle">@itsjeeshma</span>
+              <span class="social__desc">Quick takes, candid thoughts &amp; the odd hot take.</span>
+            </span>
+            <span class="social__cta">Join the chat<span class="social__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span></span>
+          </a>
         </div>
-      </a>
 
-      <a class="social__card social__card--li" data-reveal="pop" href="https://www.linkedin.com/in/jeeshma-prakash-s/" target="_blank" rel="noopener">
-        <span class="social__card-icon clay clay--navy">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.2 8h4.6v14.8H.2V8zm7.6 0h4.4v2h.06c.62-1.16 2.12-2.4 4.36-2.4 4.66 0 5.52 3.06 5.52 7.04v8.16h-4.6v-7.24c0-1.72-.04-3.94-2.4-3.94-2.4 0-2.78 1.88-2.78 3.82v7.36H7.8V8z"/></svg>
-        </span>
-        <div class="social__card-body">
-          <h3 class="social__card-title">LinkedIn</h3>
-          <p class="social__card-text">Career updates, projects &amp; professional musings.</p>
-          <span class="social__card-link">
-            Let's connect
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
-          </span>
+        <div class="social__slide">
+          <a class="social__card social__card--yt" href="https://youtube.com/@itsjeeshma" target="_blank" rel="noopener">
+            <span class="social__card-top"><span class="social__num">04</span><span class="social__tag">Vlogs</span></span>
+            <span class="social__art" aria-hidden="true">
+              <span class="social__orbit"><i></i></span>
+              <span class="social__spin">
+                <span class="social__icon clay clay--red">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2c-.28-1.04-1.09-1.85-2.13-2.13C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.37.52C1.59 4.35.78 5.16.5 6.2 0 8.07 0 12 0 12s0 3.93.5 5.8c.28 1.04 1.09 1.85 2.13 2.13 1.87.52 9.37.52 9.37.52s7.5 0 9.37-.52c1.04-.28 1.85-1.09 2.13-2.13.5-1.87.5-5.8.5-5.8s0-3.93-.5-5.8zM9.6 15.6V8.4L15.8 12l-6.2 3.6z"/></svg>
+                </span>
+              </span>
+            </span>
+            <span class="social__body">
+              <span class="social__name">YouTube</span>
+              <span class="social__handle">@itsjeeshma</span>
+              <span class="social__desc">Longer stories, tutorials &amp; behind-the-scenes vlogs.</span>
+            </span>
+            <span class="social__cta">Watch now<span class="social__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span></span>
+          </a>
         </div>
-      </a>
+
+        <div class="social__slide">
+          <a class="social__card social__card--li" href="https://www.linkedin.com/in/jeeshma-prakash-s/" target="_blank" rel="noopener">
+            <span class="social__card-top"><span class="social__num">05</span><span class="social__tag">Career</span></span>
+            <span class="social__art" aria-hidden="true">
+              <span class="social__orbit"><i></i></span>
+              <span class="social__spin">
+                <span class="social__icon clay clay--navy">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.2 8h4.6v14.8H.2V8zm7.6 0h4.4v2h.06c.62-1.16 2.12-2.4 4.36-2.4 4.66 0 5.52 3.06 5.52 7.04v8.16h-4.6v-7.24c0-1.72-.04-3.94-2.4-3.94-2.4 0-2.78 1.88-2.78 3.82v7.36H7.8V8z"/></svg>
+                </span>
+              </span>
+            </span>
+            <span class="social__body">
+              <span class="social__name">LinkedIn</span>
+              <span class="social__handle">in/jeeshma-prakash-s</span>
+              <span class="social__desc">Career updates, projects &amp; professional musings.</span>
+            </span>
+            <span class="social__cta">Let's connect<span class="social__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span></span>
+          </a>
+        </div>
 
       </div>
     </div>
@@ -799,78 +821,63 @@
       </a>
 
     </div>
+
+    <div class="works-gallery__meta" aria-hidden="true">
+      <span class="sec-label"><span class="sec-label__num">(04)</span><span class="sec-label__line"></span><span class="sec-label__text">Selected work</span></span>
+      <span class="works-gallery__progress"><span id="worksGalleryProgress"></span></span>
+    </div>
   </div>
 </section>
 
 <!-- contact me section -->
-<section class="contact" id="contact">
-  <div class="contact__ring" aria-hidden="true"></div>
-  <div class="contact__deco" aria-hidden="true">
-    <span class="deco contact__spark contact__spark--1">✦</span>
-    <span class="deco contact__spark contact__spark--2">✳</span>
-    <span class="deco contact__spark contact__spark--3">✺</span>
-  </div>
-
+<section class="contact" id="contact" aria-labelledby="contactTitle">
   <div class="contact__inner">
 
-    <div class="contact__form-col" data-reveal="left">
-      <div class="contact__mini-me">
-        <!-- drop your mini-me image here -->
-        <img src="assets/images/mini-me.webp" alt="Mini me mascot" class="contact__mini-me-img" loading="lazy" decoding="async">
-      </div>
+    <div class="contact__info" data-reveal>
+      <span class="sec-label"><span class="sec-label__num">(05)</span><span class="sec-label__line"></span><span class="sec-label__text">Contact</span></span>
+      <h2 class="contact__title" id="contactTitle">Let's talk<span>.</span></h2>
+      <p class="contact__lead">Got a project, a wild idea, or just want to say hi? Send a message, or reach me directly.</p>
+
+      <ul class="contact__links">
+        <li><a href="mailto:jeeshma@blackboxlearning.in"><span>Email</span>jeeshma@blackboxlearning.in</a></li>
+        <li><a href="mailto:jeeshma@prception.in"><span>Studio</span>jeeshma@prception.in</a></li>
+        <li><a href="https://wa.me/916235574026?text=Hi%20Jeeshma%21%20I%27d%20like%20to%20get%20in%20touch%20about%20a%20project." target="_blank" rel="noopener"><span>WhatsApp</span>+91 62355 74026</a></li>
+      </ul>
+    </div>
+
+    <div class="contact__form-col reveal-delay-sm" data-reveal>
+      <img src="assets/images/mini-me.webp" alt="" class="contact__mini-me" loading="lazy" decoding="async" aria-hidden="true">
 
       <form class="contact__form" action="https://lynklead.in/forms/fbfe58ae8c2fb99b70c2/" method="post">
-        <span class="contact__tape contact__tape--l" aria-hidden="true"></span>
-        <span class="contact__tape contact__tape--r" aria-hidden="true"></span>
-
-        <p class="contact__form-kicker">got an idea?</p>
-        <h3 class="contact__form-title">Let's make it fun ✨</h3>
-
         <input type="hidden" name="lead_source" value="Website">
 
+        <div class="contact__row">
+          <label class="contact__field">
+            <span>Name</span>
+            <input type="text" name="name" placeholder="Jane Doe" autocomplete="name" required>
+          </label>
+
+          <label class="contact__field">
+            <span>Email</span>
+            <input type="email" name="custom_email" placeholder="jane@email.com" autocomplete="email" required>
+          </label>
+        </div>
+
         <label class="contact__field">
-          <span>Your name</span>
-          <input type="text" name="name" placeholder="Jane Doe" required>
+          <span>Phone</span>
+          <input type="tel" name="number" placeholder="+91 98765 43210" autocomplete="tel" required>
         </label>
 
         <label class="contact__field">
-          <span>Your email</span>
-          <input type="email" name="custom_email" placeholder="jane@email.com" required>
-        </label>
-
-        <label class="contact__field">
-          <span>Your phone</span>
-          <input type="tel" name="number" placeholder="+91 98765 43210" required>
-        </label>
-
-        <label class="contact__field">
-          <span>Your message</span>
+          <span>Message</span>
           <textarea name="remarks" rows="4" placeholder="Tell me everything..." required></textarea>
         </label>
 
         <button type="submit" class="contact__submit">
-          Send it over
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          Send message
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
         </button>
       </form>
-    </div>
-
-    <div class="contact__text-col reveal-delay-sm" data-reveal="right">
-      <div class="contact__bgword" aria-hidden="true">
-        <div class="contact__bgword-row"><span>TALK</span><span>TALK</span><span>TALK</span><span>TALK</span></div>
-        <div class="contact__bgword-row contact__bgword-row--offset"><span>TALK</span><span>TALK</span><span>TALK</span><span>TALK</span></div>
-        <div class="contact__bgword-row"><span>TALK</span><span>TALK</span><span>TALK</span><span>TALK</span></div>
-        <div class="contact__bgword-row contact__bgword-row--offset"><span>TALK</span><span>TALK</span><span>TALK</span><span>TALK</span></div>
-        <div class="contact__bgword-row"><span>TALK</span><span>TALK</span><span>TALK</span><span>TALK</span></div>
-        <div class="contact__bgword-row contact__bgword-row--offset"><span>TALK</span><span>TALK</span><span>TALK</span><span>TALK</span></div>
-        <div class="contact__bgword-row"><span>TALK</span><span>TALK</span><span>TALK</span><span>TALK</span></div>
-      </div>
-      <h2 class="sr-only">Let's Talk — Say Hi</h2>
-      <div class="contact__headline" aria-hidden="true">
-        <span class="contact__headline-line">LET'S TALK</span>
-        <span class="contact__headline-line contact__headline-line--fill">SAY HI</span>
-      </div>
-      <p class="contact__tagline">Got a project, a wild idea, or just wanna say hi? My inbox is always open.</p>
     </div>
 
   </div>
@@ -880,6 +887,7 @@
      written for answer engines (AEO/GEO) and to pre-empt client questions -->
 <section class="faq" id="faq" aria-label="Frequently asked questions">
   <div class="faq__head" data-reveal>
+    <span class="sec-label"><span class="sec-label__num">(06)</span><span class="sec-label__line"></span><span class="sec-label__text">FAQ</span></span>
     <span class="faq__kicker">good to know</span>
     <h2 class="faq__title">Frequently Asked Questions</h2>
   </div>
@@ -890,7 +898,7 @@
         Who is Jeeshma Prakash?
         <span class="faq__icon" aria-hidden="true">+</span>
       </summary>
-      <p class="faq__answer">Jeeshma Prakash is a web developer, UI/UX designer and entrepreneur based in Kerala, India. She's the co-founder of Blackbox Learning, an edtech platform, and a software developer at PRception, a product design and engineering studio.</p>
+      <p class="faq__answer">Jeeshma Prakash is a web developer, UI/UX designer and entrepreneur based in Kerala, India. She's the co-founder of Blackbox Learning, a Generative AI academy, and a software developer at PRception, a product design and engineering studio.</p>
     </details>
 
     <details class="faq__item" name="faq">
@@ -914,7 +922,7 @@
         What companies has she founded or worked with?
         <span class="faq__icon" aria-hidden="true">+</span>
       </summary>
-      <p class="faq__answer">She co-founded Blackbox Learning, an edtech company offering industry-ready courses in software development, cybersecurity and AI. She's also a software developer at PRception, a tech studio building digital products.</p>
+      <p class="faq__answer">She co-founded Blackbox Learning, Kerala's AI academy offering hands-on training in Generative AI, Agentic AI and machine learning. She's also a software developer at PRception, a tech studio building digital products.</p>
     </details>
 
     <details class="faq__item" name="faq">
@@ -939,12 +947,12 @@
 
 <div id="footer"></div>
 <div id="fab"></div>
+<div class="grain" aria-hidden="true"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
 <script src="assets/js/smooth-scroll.js"></script>
 <script src="assets/js/reveal.js"></script>
-<script src="assets/js/ticker.js"></script>
 <script src="assets/js/navbar.js"></script>
 <script src="assets/js/main.js"></script>
 <script src="assets/js/social-scroll.js"></script>
@@ -952,5 +960,6 @@
 <script src="assets/js/works-gallery.js"></script>
 <script src="assets/js/footer.js"></script>
 <script src="assets/js/fab.js"></script>
+<script src="assets/js/home-premium.js"></script>
 </body>
 </html>

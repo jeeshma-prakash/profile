@@ -11,8 +11,10 @@
 
   var maxTranslate = 0;
   var ticking = false;
+  var lastProgress = -1;
 
   function measure() {
+    lastProgress = -1;
     maxTranslate = Math.max(0, track.scrollWidth - window.innerWidth);
     section.style.height = maxTranslate > 0 ? (window.innerHeight + maxTranslate) + 'px' : '';
   }
@@ -24,6 +26,8 @@
     }
     var scrolled = -section.getBoundingClientRect().top;
     var progress = Math.min(1, Math.max(0, scrolled / maxTranslate));
+    if (progress === lastProgress) return; // off-screen or idle: nothing to move
+    lastProgress = progress;
 
     track.style.transform = 'translate3d(' + (-progress * maxTranslate) + 'px, 0, 0)';
   }

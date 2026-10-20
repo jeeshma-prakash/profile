@@ -166,6 +166,24 @@
   var lastWheelTime = 0;
   var lastWheelDelta = 0;
 
+  // scrolling back up into the hero: the wheel ticks that carried the page
+  // to the top (and Lenis' glide after them) belong to that scroll, not to
+  // the slider. Until the page has rested at the top for a moment, keep the
+  // page still but don't flip slides — otherwise arriving from below
+  // instantly changes the slide and snaps the scroll position.
+  var lastPageMove = 0;
+  var lastScrollY = window.scrollY;
+  window.addEventListener('scroll', function () {
+    var y = window.scrollY;
+    if (Math.abs(y - lastScrollY) >= 1 && !animating) lastPageMove = performance.now();
+    lastScrollY = y;
+  }, { passive: true });
+
+  function arriving() {
+    if (window.lenis && window.lenis.isScrolling && window.scrollY >= 1) return true;
+    return performance.now() - lastPageMove < 260;
+  }
+
   function onWheel(e) {
     var now = performance.now();
     var absDelta = Math.abs(e.deltaY);
@@ -197,7 +215,7 @@
     e.preventDefault();
     e.stopPropagation(); // keep Lenis from smooth-scrolling underneath
 
-    if (animating || !isNewGesture) return;
+    if (animating || !isNewGesture || arriving()) return;
     goTo(current + dir);
   }
   window.addEventListener('wheel', onWheel, { passive: false, capture: true });

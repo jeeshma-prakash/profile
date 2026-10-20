@@ -35,7 +35,10 @@
   var MAX_SCALE = 70;     // enough for the T's stem to swallow the viewport
   var VEIL_START = 0.88; // cream takes over early so the dark-brown flash stays brief
 
+  var VEIL_END = 0.97;    // fully cream a little before unpinning; the zoom is hidden from here
+
   var ticking = false;
+  var lastProgress = -1;
 
   function clamp01(v) { return Math.min(1, Math.max(0, v)); }
 
@@ -60,6 +63,10 @@
     var range = section.offsetHeight - window.innerHeight;
     if (range <= 0) return;
     var progress = clamp01(-section.getBoundingClientRect().top / range);
+    // nothing moves while the section is fully above/below the viewport, so
+    // skip the style writes (scroll fires every frame under Lenis)
+    if (progress === lastProgress) return;
+    lastProgress = progress;
 
     // ---- beat 1: shear ----
     var shift = (clamp01(progress / SHEAR_END) - 0.5) * 2; // -1 → 0 → 1
@@ -75,10 +82,16 @@
     var settle = clamp01((progress - ZOOM_IN) / (ZOOM_HOLD - ZOOM_IN));
     var t = clamp01((progress - ZOOM_HOLD) / (1 - ZOOM_HOLD));
     var scale = (0.92 + 0.08 * settle) * (1 + Math.pow(t, 2.4) * (MAX_SCALE - 1));
+    var veilOpacity = clamp01((progress - VEIL_START) / (VEIL_END - VEIL_START));
+    // once the veil is opaque the 70x title is invisible anyway; dropping it
+    // keeps the browser from holding a giant raster that corrupts tiles on
+    // the way back up
+    var zoomHidden = settle <= 0 || veilOpacity >= 1;
+    zoom.style.visibility = zoomHidden ? 'hidden' : '';
     zoom.style.opacity = settle;
-    zoom.style.transform = 'scale(' + scale + ')';
+    zoom.style.transform = zoomHidden ? '' : 'scale(' + scale.toFixed(4) + ')';
 
-    if (veil) veil.style.opacity = clamp01((progress - VEIL_START) / (1 - VEIL_START));
+    if (veil) veil.style.opacity = veilOpacity;
   }
 
   function requestTick() {
@@ -94,6 +107,7 @@
   window.addEventListener('scroll', requestTick, { passive: true });
   window.addEventListener('resize', function () {
     setOrigin();
+    lastProgress = -1;
     requestTick();
   });
 
@@ -101,6 +115,7 @@
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(function () {
       setOrigin();
+      lastProgress = -1;
       requestTick();
     });
   }
