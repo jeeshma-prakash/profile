@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Work: Projects & Case Studies | Jeeshma Prakash</title>
-<meta name="description" content="Selected web development, UI/UX design and product work by Jeeshma Prakash — Kerala-based developer, designer and co-founder of Blackbox Learning.">
+<title>Web Development &amp; UI/UX Case Studies | Jeeshma Prakash, Kerala</title>
+<meta name="description" content="Eight web development and UI/UX design case studies by Jeeshma Prakash, a Kerala-based developer: edtech, studio, brand and landing page builds, start to launch.">
 <meta name="author" content="Jeeshma Prakash">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta name="googlebot" content="index, follow">
@@ -15,26 +15,27 @@
 <!-- Local / entity SEO -->
 <meta name="geo.region" content="IN-KL">
 <meta name="geo.placename" content="Kerala, India">
-<meta name="keywords" content="Jeeshma Prakash portfolio, web development case studies, UI/UX design case studies, Blackbox Learning, PRception, freelance web developer Kerala">
+<meta name="keywords" content="Jeeshma Prakash portfolio, web development case studies, UI/UX design case studies, website designer Kerala, web developer Kerala portfolio, freelance web developer India, landing page design, edtech website, Blackbox Learning, PRception">
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jeeshma.prception.in/work/">
 <meta property="og:site_name" content="Jeeshma Prakash">
-<meta property="og:title" content="Work: Projects &amp; Case Studies | Jeeshma Prakash">
-<meta property="og:description" content="Selected web development, UI/UX design and product work by Kerala-based developer and designer Jeeshma Prakash. Browse projects and case studies.">
-<meta property="og:image" content="https://jeeshma.prception.in/assets/images/me.png">
-<meta property="og:image:type" content="image/png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="1200">
-<meta property="og:image:alt" content="Jeeshma Prakash, Web Developer and UI/UX Designer">
+<meta property="og:title" content="Selected Work: Web Development &amp; UI/UX Case Studies | Jeeshma Prakash">
+<meta property="og:description" content="Eight case studies from a Kerala-based web developer and UI/UX designer. The brief, the approach and what shipped, for every project.">
+<meta property="og:image" content="https://jeeshma.prception.in/assets/images/works/blackbox.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="Blackbox Learning website, designed and built by Jeeshma Prakash">
 <meta property="og:locale" content="en_IN">
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Work: Projects &amp; Case Studies | Jeeshma Prakash">
-<meta name="twitter:description" content="Selected web development, UI/UX design and product work by Kerala-based developer and designer Jeeshma Prakash. Browse projects and case studies.">
-<meta name="twitter:image" content="https://jeeshma.prception.in/assets/images/me.png">
+<meta name="twitter:title" content="Selected Work: Web Development &amp; UI/UX Case Studies | Jeeshma Prakash">
+<meta name="twitter:description" content="Eight case studies from a Kerala-based web developer and UI/UX designer. The brief, the approach and what shipped, for every project.">
+<meta name="twitter:image" content="https://jeeshma.prception.in/assets/images/works/blackbox.jpg">
+<meta name="twitter:image:alt" content="Blackbox Learning website, designed and built by Jeeshma Prakash">
 
 <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
 <link rel="apple-touch-icon" href="/assets/images/favicon.svg">
@@ -42,9 +43,20 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&family=Instrument+Serif:ital@0;1&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/assets/images/works/blackbox.jpg" fetchpriority="high">
 <link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/home-premium.css">
+<link rel="stylesheet" href="/assets/css/about.css">
 <link rel="stylesheet" href="/assets/css/work.css">
+<!-- hold the hero on its first frame until about.js plays it once the
+     preloader lifts; the timeout guarantees it never stays hidden -->
+<script>
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('ab-intro');
+    setTimeout(function () { document.documentElement.classList.add('ab-play'); }, 10000);
+  }
+</script>
 
 <script type="application/ld+json">
 {
@@ -52,29 +64,58 @@
   "@graph": [
     {
       "@type": "CollectionPage",
-      "@id": "https://jeeshma.prception.in/work/#work",
+      "@id": "https://jeeshma.prception.in/work/#webpage",
       "url": "https://jeeshma.prception.in/work/",
-      "name": "Work — Jeeshma Prakash",
-      "description": "Selected web development, UI/UX design and product work by Jeeshma Prakash.",
+      "name": "Web Development & UI/UX Case Studies by Jeeshma Prakash",
+      "description": "Eight web development and UI/UX design case studies by Jeeshma Prakash, a Kerala-based web developer and designer.",
       "inLanguage": "en-IN",
       "isPartOf": { "@id": "https://jeeshma.prception.in/#website" },
-      "author": { "@type": "Person", "name": "Jeeshma Prakash", "url": "https://jeeshma.prception.in/" }
+      "about": { "@id": "https://jeeshma.prception.in/#person" },
+      "author": { "@id": "https://jeeshma.prception.in/#person" },
+      "primaryImageOfPage": { "@type": "ImageObject", "url": "https://jeeshma.prception.in/assets/images/works/blackbox.jpg", "width": 1280, "height": 720 },
+      "breadcrumb": { "@id": "https://jeeshma.prception.in/work/#breadcrumb" },
+      "mainEntity": { "@id": "https://jeeshma.prception.in/work/#projects" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://jeeshma.prception.in/#person",
+      "name": "Jeeshma Prakash",
+      "url": "https://jeeshma.prception.in/",
+      "jobTitle": ["Web Developer", "UI/UX Designer", "Co-Founder"],
+      "address": { "@type": "PostalAddress", "addressRegion": "Kerala", "addressCountry": "IN" }
     },
     {
       "@type": "ItemList",
+      "@id": "https://jeeshma.prception.in/work/#projects",
+      "name": "Selected projects",
+      "numberOfItems": 8,
+      "itemListOrder": "https://schema.org/ItemListOrderAscending",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Blackbox Learning", "url": "https://jeeshma.prception.in/work/#blackbox-learning" },
-        { "@type": "ListItem", "position": 2, "name": "Digital Mugavari", "url": "https://jeeshma.prception.in/work/#digital-mugavari" },
-        { "@type": "ListItem", "position": 3, "name": "PRception", "url": "https://jeeshma.prception.in/work/#prception" },
-        { "@type": "ListItem", "position": 4, "name": "LynkLead", "url": "https://jeeshma.prception.in/work/#lynklead" },
-        { "@type": "ListItem", "position": 5, "name": "Leggo", "url": "https://jeeshma.prception.in/work/#leggo" },
-        { "@type": "ListItem", "position": 6, "name": "TealCore", "url": "https://jeeshma.prception.in/work/#tealcore" },
-        { "@type": "ListItem", "position": 7, "name": "Creo", "url": "https://jeeshma.prception.in/work/#creo" },
-        { "@type": "ListItem", "position": 8, "name": "Noble Brew", "url": "https://jeeshma.prception.in/work/#noble-brew" }
+        { "@type": "ListItem", "position": 1, "item": { "@type": "CreativeWork", "@id": "https://jeeshma.prception.in/work/#blackbox-learning", "name": "Blackbox Learning", "url": "https://jeeshma.prception.in/work/#blackbox-learning", "sameAs": "https://blackboxlearning.in/", "description": "Website for Blackbox Learning, Kerala's AI academy: a mobile-first edtech site for Generative AI, Agentic AI and machine learning courses.", "genre": ["Edtech", "Web Development", "UI/UX Design"], "dateCreated": "2026", "image": "https://jeeshma.prception.in/assets/images/works/blackbox.jpg", "creator": { "@id": "https://jeeshma.prception.in/#person" } } },
+        { "@type": "ListItem", "position": 2, "item": { "@type": "CreativeWork", "@id": "https://jeeshma.prception.in/work/#digital-mugavari", "name": "Digital Mugavari", "url": "https://jeeshma.prception.in/work/#digital-mugavari", "description": "A first website and visual identity for a business with no prior digital presence, built mobile-first for limited data connections.", "genre": ["Web Development", "Brand Identity"], "dateCreated": "2025", "image": "https://jeeshma.prception.in/assets/images/works/digital%20mugavari.jpg", "creator": { "@id": "https://jeeshma.prception.in/#person" } } },
+        { "@type": "ListItem", "position": 3, "item": { "@type": "CreativeWork", "@id": "https://jeeshma.prception.in/work/#prception", "name": "PRception", "url": "https://jeeshma.prception.in/work/#prception", "sameAs": "https://prception.in/", "description": "Front-end development for PRception, a product and engineering studio, structured to scale with its portfolio.", "genre": ["Front-end Development", "Interaction Design"], "dateCreated": "2025", "image": "https://jeeshma.prception.in/assets/images/works/PRCEPTION%20(1).jpg", "creator": { "@id": "https://jeeshma.prception.in/#person" } } },
+        { "@type": "ListItem", "position": 4, "item": { "@type": "CreativeWork", "@id": "https://jeeshma.prception.in/work/#lynklead", "name": "LynkLead", "url": "https://jeeshma.prception.in/work/#lynklead", "description": "A conversion-focused landing page built around a single path from hero message to call to action.", "genre": ["Landing Page", "Web Development", "Conversion Design"], "dateCreated": "2025", "image": "https://jeeshma.prception.in/assets/images/works/lynklead_video.jpg", "creator": { "@id": "https://jeeshma.prception.in/#person" } } },
+        { "@type": "ListItem", "position": 5, "item": { "@type": "CreativeWork", "@id": "https://jeeshma.prception.in/work/#leggo", "name": "Leggo", "url": "https://jeeshma.prception.in/work/#leggo", "description": "A playful, scroll-driven brand website with motion tuned to stay smooth on lower-end devices.", "genre": ["Motion Design", "Web Development"], "dateCreated": "2026", "image": "https://jeeshma.prception.in/assets/images/works/LEGGO.jpg", "creator": { "@id": "https://jeeshma.prception.in/#person" } } },
+        { "@type": "ListItem", "position": 6, "item": { "@type": "CreativeWork", "@id": "https://jeeshma.prception.in/work/#tealcore", "name": "TealCore", "url": "https://jeeshma.prception.in/work/#tealcore", "description": "A content-heavy technical website structured for skimmability with a clear visual hierarchy and a lightweight build.", "genre": ["Information Architecture", "Web Development"], "dateCreated": "2025", "image": "https://jeeshma.prception.in/assets/images/works/Tealcore.jpg", "creator": { "@id": "https://jeeshma.prception.in/#person" } } },
+        { "@type": "ListItem", "position": 7, "item": { "@type": "CreativeWork", "@id": "https://jeeshma.prception.in/work/#creo", "name": "Creo", "url": "https://jeeshma.prception.in/work/#creo", "description": "A typography-led website for a bold creative brand, with expressive type, generous spacing and deliberate motion.", "genre": ["UI Design", "Web Development", "Typography"], "dateCreated": "2026", "image": "https://jeeshma.prception.in/assets/images/works/creo.jpg", "creator": { "@id": "https://jeeshma.prception.in/#person" } } },
+        { "@type": "ListItem", "position": 8, "item": { "@type": "CreativeWork", "@id": "https://jeeshma.prception.in/work/#noble-brew", "name": "Noble Brew", "url": "https://jeeshma.prception.in/work/#noble-brew", "description": "A warm, brand-forward website where palette and imagery carry the personality over simple navigation.", "genre": ["Brand Website", "Web Development"], "dateCreated": "2026", "image": "https://jeeshma.prception.in/assets/images/works/noble%20brew.jpg", "creator": { "@id": "https://jeeshma.prception.in/#person" } } }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://jeeshma.prception.in/work/#faq",
+      "mainEntity": [
+        { "@type": "Question", "name": "What kind of web projects does Jeeshma Prakash take on?", "acceptedAnswer": { "@type": "Answer", "text": "Marketing websites, landing pages, brand sites, edtech and startup websites, and product interfaces. Work covers UI/UX design in Figma, front-end and full-stack development, and on-page SEO, either as one end-to-end engagement or as a single piece of it." } },
+        { "@type": "Question", "name": "Do you work with clients outside Kerala?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Projects come from Kerala, across India and abroad, and the whole process runs remotely: calls, shared Figma files and staging links you can review on your own phone." } },
+        { "@type": "Question", "name": "Are your websites SEO-friendly?", "acceptedAnswer": { "@type": "Answer", "text": "Every build ships with semantic HTML, fast load times, mobile-first layouts, descriptive meta tags, Open Graph tags, schema.org structured data and a sitemap, so search engines can read and rank the site from launch day." } },
+        { "@type": "Question", "name": "How long does a website project take?", "acceptedAnswer": { "@type": "Answer", "text": "It depends on scope. A focused landing page moves much faster than a multi-page site with custom content and animation. After a short discovery call you get a timeline broken into design, build and launch milestones before any work starts." } },
+        { "@type": "Question", "name": "Can you redesign my existing website?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. A redesign starts with an audit of what the current site does well and where visitors drop off, then rebuilds the structure, design and performance while keeping the URLs and content that already rank." } },
+        { "@type": "Question", "name": "Do you offer UI/UX design without development?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Design-only projects include user flows, wireframes, high-fidelity Figma screens, a component library and interactive prototypes, handed over in a form your developers can build from directly." } }
       ]
     },
     {
       "@type": "BreadcrumbList",
+      "@id": "https://jeeshma.prception.in/work/#breadcrumb",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://jeeshma.prception.in/" },
         { "@type": "ListItem", "position": 2, "name": "Work", "item": "https://jeeshma.prception.in/work/" }
@@ -84,7 +125,7 @@
 }
 </script>
 </head>
-<body>
+<body class="ab-body">
 
 <!-- preloader: colourful curtain that sweeps away once the page is ready -->
 <div class="preloader" id="preloader" role="status" aria-label="Loading page">
@@ -92,23 +133,15 @@
   <div class="preloader__panel preloader__panel--gold" aria-hidden="true"></div>
   <div class="preloader__panel preloader__panel--pink" aria-hidden="true"></div>
   <div class="preloader__panel preloader__panel--orange" aria-hidden="true"></div>
-
   <div class="preloader__body">
     <div class="preloader__blobs" aria-hidden="true"></div>
     <span class="preloader__spark preloader__spark--1" aria-hidden="true">✳</span>
     <span class="preloader__spark preloader__spark--2" aria-hidden="true">✦</span>
     <span class="preloader__spark preloader__spark--3" aria-hidden="true">✺</span>
     <span class="preloader__spark preloader__spark--4" aria-hidden="true">✦</span>
-
     <div class="preloader__inner">
       <div class="preloader__name" aria-hidden="true">
-        <span class="preloader__letter">J</span>
-        <span class="preloader__letter">E</span>
-        <span class="preloader__letter">E</span>
-        <span class="preloader__letter">S</span>
-        <span class="preloader__letter">H</span>
-        <span class="preloader__letter">M</span>
-        <span class="preloader__letter">A</span>
+        <span class="preloader__letter">J</span><span class="preloader__letter">E</span><span class="preloader__letter">E</span><span class="preloader__letter">S</span><span class="preloader__letter">H</span><span class="preloader__letter">M</span><span class="preloader__letter">A</span>
       </div>
       <div class="preloader__bar"><span class="preloader__bar-fill" id="preloaderBar"></span></div>
       <p class="preloader__hint">loading the fun… <span class="preloader__count"><span id="preloaderCount">0</span>%</span></p>
@@ -120,391 +153,464 @@
 
 <div id="navbar"></div>
 
-<main>
+<main class="ab wk">
 
-<!-- work listing page: intro + every project's full case study content, stacked on one page -->
-<section class="workpage" id="work">
-  <div class="workpage__blobs" aria-hidden="true">
-    <span class="workpage__blob workpage__blob--1"></span>
-    <span class="workpage__blob workpage__blob--2"></span>
-    <span class="workpage__blob workpage__blob--3"></span>
-  </div>
-  <div class="workpage__ring" aria-hidden="true"></div>
-  <div class="workpage__deco" aria-hidden="true">
-    <span class="deco workpage__spark--1">✦</span>
-    <span class="deco workpage__spark--2">✳</span>
-    <span class="deco workpage__spark--3">✺</span>
-    <span class="deco workpage__spark--4">✦</span>
-  </div>
+<!-- ============ 01 SHOWCASE ============
+     Hero (giant title + curved film strip of every project) and the case
+     studies share one pinned stage. Scrolling zooms the centre film frame
+     up, slides it to the left and reveals its details on the right, then
+     steps through each project. work.js drives it; without JS, on small
+     screens or with reduced motion it falls back to a plain stacked list. -->
+<section class="wk-show" id="case-studies" aria-labelledby="wkTitle">
+  <div class="wk-show__pin">
 
-  <div class="workpage__head" data-reveal>
-    <span class="workpage__kicker">selected work</span>
-    <h1 class="workpage__title">Work</h1>
-    <p class="workpage__lead">A mix of founder projects, studio work and independent client builds — spanning web development, UI/UX design and product thinking. Every project below is the full story: the brief, the approach and what shipped.</p>
-  </div>
+    <header class="wk-show__hero">
+      <h1 class="wk-show__h1" id="wkTitle">
+        <span class="sr-only">Selected work: web development and UI/UX design case studies by Jeeshma Prakash</span>
+        <span class="wk-t wk-t--1" aria-hidden="true"><span>Selected</span></span>
+        <span class="wk-t wk-t--2" aria-hidden="true"><span>Work</span></span>
+      </h1>
+      <p class="wk-show__tag"><span>Websites with <em>character.</em></span> <span>Built to <em>perform.</em></span></p>
 
-  <div class="workpage__list">
+      <div class="wk-film" id="wkFilm" aria-hidden="true">
+        <div class="wk-film__frame" data-j="-5" data-jump="3"><img src="/assets/images/works/lynklead_video.jpg" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
+        <div class="wk-film__frame" data-j="-4" data-jump="4"><img src="/assets/images/works/LEGGO.jpg" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
+        <div class="wk-film__frame" data-j="-3" data-jump="5"><img src="/assets/images/works/Tealcore.jpg" width="1280" height="720" alt="" decoding="async"></div>
+        <div class="wk-film__frame" data-j="-2" data-jump="6"><img src="/assets/images/works/creo.jpg" width="1280" height="720" alt="" decoding="async"></div>
+        <div class="wk-film__frame" data-j="-1" data-jump="7"><img src="/assets/images/works/noble%20brew.jpg" width="1280" height="720" alt="" decoding="async"></div>
+        <div class="wk-film__frame" data-j="0" data-jump="0"><img src="/assets/images/works/blackbox.jpg" width="1280" height="720" alt="" decoding="async" fetchpriority="high"></div>
+        <div class="wk-film__frame" data-j="1" data-jump="1"><img src="/assets/images/works/digital%20mugavari.jpg" width="1280" height="720" alt="" decoding="async"></div>
+        <div class="wk-film__frame" data-j="2" data-jump="2"><img src="/assets/images/works/PRCEPTION%20(1).jpg" width="1280" height="720" alt="" decoding="async"></div>
+        <div class="wk-film__frame" data-j="3" data-jump="3"><img src="/assets/images/works/lynklead_video.jpg" width="1280" height="720" alt="" decoding="async"></div>
+        <div class="wk-film__frame" data-j="4" data-jump="4"><img src="/assets/images/works/LEGGO.jpg" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
+        <div class="wk-film__frame" data-j="5" data-jump="5"><img src="/assets/images/works/Tealcore.jpg" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
+      </div>
 
-    <article class="workpage__project" id="blackbox-learning">
-      <div class="workpage__project-text" data-reveal>
-        <div class="workpage__project-tags">
-          <span class="workpage__project-tag clay clay--orange">Edtech Platform</span>
-          <span class="workpage__project-tag workpage__project-tag--outline">Co-Founded</span>
-        </div>
-        <div class="workpage__project-title-row">
-          <h2 class="workpage__project-title">Blackbox Learning</h2>
-          <span class="workpage__project-year">2026</span>
-        </div>
-        <div class="workpage__project-columns">
-          <div>
-            <span class="workpage__project-key">Challenge</span>
-            <p>Launch a brand-new edtech company's web presence that explains its courses clearly and converts curious visitors into enrolled learners, with no existing design system and mostly mobile, social-driven traffic.</p>
-          </div>
-          <div>
-            <span class="workpage__project-key">Solution</span>
-            <p>Built a fast, mobile-first marketing site from scratch: a clear value proposition up top, jargon-free program breakdowns, and a friction-free path to enroll or get in touch.</p>
-          </div>
-        </div>
-        <div class="workpage__project-highlights">
-          <div class="workpage__project-highlight">
-            <strong>Founder-Led</strong>
-            <span>Co-founded the company and built its web presence end-to-end</span>
-          </div>
-          <div class="workpage__project-highlight">
-            <strong>Mobile-First</strong>
-            <span>Built for an audience finding the brand on social, on their phones</span>
-          </div>
-        </div>
-        <a class="workpage__project-link" href="https://blackboxlearning.in/" target="_blank" rel="noopener">
-          Visit live site
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
-        </a>
-      </div>
-      <div class="workpage__project-media" data-reveal="pop">
-        <div class="workpage__project-thumb workpage__project-thumb--pink">
-          <span class="deco workpage__project-accent workpage__project-accent--tl workpage__project-accent--orange" aria-hidden="true">✦</span>
-          <video src="/assets/videos/works/blackbox.mp4" poster="assets/images/works/blackbox.jpg" preload="metadata" autoplay muted loop playsinline aria-label="Blackbox Learning project preview"></video>
-          <span class="deco workpage__project-accent workpage__project-accent--br workpage__project-accent--orange" aria-hidden="true">✳</span>
+      <div class="wk-show__intro">
+        <p class="wk-show__role">Jeeshma Prakash <span>· Web Developer &amp; UI/UX Designer, Kerala</span></p>
+        <p>Eight websites, from the AI academy I co-founded to brand sites and landing pages for clients. Scroll to step inside each one.</p>
+        <div class="wk-show__links">
+          <a href="/contact/">Start a project <span aria-hidden="true">↗</span></a>
+          <a href="#index">Jump to the index <span aria-hidden="true">↓</span></a>
         </div>
       </div>
-    </article>
+      <span class="wk-show__cue" aria-hidden="true">Scroll <i>↓</i></span>
+    </header>
 
-    <article class="workpage__project" id="digital-mugavari">
-      <div class="workpage__project-text" data-reveal>
-        <div class="workpage__project-tags">
-          <span class="workpage__project-tag clay clay--gold">Web Development</span>
-          <span class="workpage__project-tag workpage__project-tag--outline">Client Project</span>
+    <div class="wk-show__projects" id="wkProjects">
+      <article class="wk-proj is-active" id="blackbox-learning" data-index="0" aria-labelledby="p1">
+        <div class="wk-proj__media" data-cursor="Visit">
+          <a href="https://blackboxlearning.in/" target="_blank" rel="noopener" aria-label="Visit the Blackbox Learning website (opens in a new tab)"><video data-src="/assets/videos/works/blackbox.mp4" poster="/assets/images/works/blackbox.jpg" muted loop playsinline preload="none" aria-label="Screen recording of the Blackbox Learning website"></video></a>
         </div>
-        <div class="workpage__project-title-row">
-          <h2 class="workpage__project-title">Digital Mugavari</h2>
-          <span class="workpage__project-year">2025</span>
+        <div class="wk-proj__info">
+          <div class="wk-proj__top"><span class="wk-proj__num">01 <i>/ 08</i></span><ul class="wk-proj__tags"><li>Edtech</li><li>Co-founded</li><li>2026</li></ul></div>
+          <h2 class="wk-proj__title" id="p1">Blackbox Learning</h2>
+          <p class="wk-proj__lead">The website for Kerala's AI academy, which I co-founded. A fast, mobile-first home for hands-on courses in Generative AI, Agentic AI and machine learning.</p>
+          <dl class="wk-proj__meta">
+            <div><dt>Role</dt><dd>Co-founder, design &amp; development</dd></div>
+            <div><dt>Services</dt><dd>UI/UX, web development, SEO</dd></div>
+            <div><dt>Sector</dt><dd>Education, AI training</dd></div>
+            <div><dt>Audience</dt><dd>Students &amp; career switchers</dd></div>
+          </dl>
+          <a class="ab-link wk-proj__link" href="https://blackboxlearning.in/" target="_blank" rel="noopener">Visit blackboxlearning.in <span aria-hidden="true">↗</span></a>
         </div>
-        <div class="workpage__project-columns">
-          <div>
-            <span class="workpage__project-key">Challenge</span>
-            <p>Give a business with no prior digital presence a website that feels as credible as a well-run storefront, with no existing brand system to build from.</p>
-          </div>
-          <div>
-            <span class="workpage__project-key">Solution</span>
-            <p>Established content structure and visual identity from scratch, then built a fast, mobile-first site focused on one clear next step for every visitor.</p>
-          </div>
+        <div class="wk-proj__story">
+          <div><h3>Challenge</h3><p>Launch a brand-new academy's web presence with no design system, for an audience that mostly finds us on Instagram and opens links on their phones.</p></div>
+          <div><h3>Approach</h3><p>Mapped the questions learners ask before enrolling and answered them in order: what you'll learn, how it's taught, where it leads. Jargon-free program pages and one short path to enquire.</p></div>
+          <div><h3>Outcome</h3><p>A credible, quick-loading site the team can grow course by course, structured to be found by people searching for AI training in Kerala.</p></div>
         </div>
-        <div class="workpage__project-highlights">
-          <div class="workpage__project-highlight">
-            <strong>Built From Zero</strong>
-            <span>No existing brand system, structure and identity built from scratch</span>
-          </div>
-          <div class="workpage__project-highlight">
-            <strong>Fast-Loading</strong>
-            <span>Optimized for visitors on limited mobile data</span>
-          </div>
+      </article>
+      <article class="wk-proj" id="digital-mugavari" data-index="1" aria-labelledby="p2">
+        <div class="wk-proj__media" data-cursor="Play">
+          <video data-src="/assets/videos/works/digital%20mugavari.mp4" poster="/assets/images/works/digital%20mugavari.jpg" muted loop playsinline preload="none" aria-label="Screen recording of the Digital Mugavari website"></video>
         </div>
-        <a class="workpage__project-link" href="/contact/">
-          Enquire about this project
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
-        </a>
-      </div>
-      <div class="workpage__project-media" data-reveal="pop">
-        <div class="workpage__project-thumb workpage__project-thumb--gold">
-          <span class="deco workpage__project-accent workpage__project-accent--tl workpage__project-accent--gold" aria-hidden="true">✳</span>
-          <video src="/assets/videos/works/digital%20mugavari.mp4" poster="assets/images/works/digital%20mugavari.jpg" preload="metadata" autoplay muted loop playsinline aria-label="Digital Mugavari project preview"></video>
-          <span class="deco workpage__project-accent workpage__project-accent--br workpage__project-accent--gold" aria-hidden="true">✦</span>
+        <div class="wk-proj__info">
+          <div class="wk-proj__top"><span class="wk-proj__num">02 <i>/ 08</i></span><ul class="wk-proj__tags"><li>Business website</li><li>Client</li><li>2025</li></ul></div>
+          <h2 class="wk-proj__title" id="p2">Digital Mugavari</h2>
+          <p class="wk-proj__lead">A first website for a business with no digital presence at all, built to feel as trustworthy online as a well-run shopfront does in person.</p>
+          <dl class="wk-proj__meta">
+            <div><dt>Role</dt><dd>Design &amp; development</dd></div>
+            <div><dt>Services</dt><dd>Identity, content structure, build</dd></div>
+            <div><dt>Sector</dt><dd>Local business, services</dd></div>
+            <div><dt>Focus</dt><dd>Trust &amp; speed on mobile data</dd></div>
+          </dl>
+          <a class="ab-link wk-proj__link" href="/contact/">Want something similar? Let's talk <span aria-hidden="true">→</span></a>
         </div>
-      </div>
-    </article>
+        <div class="wk-proj__story">
+          <div><h3>Challenge</h3><p>No logo system, no copy, no photos to start from, and visitors browsing on limited mobile data who decide in seconds whether a business looks legitimate.</p></div>
+          <div><h3>Approach</h3><p>Set the content structure and visual identity first, then built lean, mobile-first pages where every screen points to one clear next step: call, message or visit.</p></div>
+          <div><h3>Outcome</h3><p>A brand-new digital address that loads quickly on slow connections and gives the business something it can confidently share with customers.</p></div>
+        </div>
+      </article>
+      <article class="wk-proj" id="prception" data-index="2" aria-labelledby="p3">
+        <div class="wk-proj__media" data-cursor="Visit">
+          <a href="https://prception.in/" target="_blank" rel="noopener" aria-label="Visit the PRception website (opens in a new tab)"><video data-src="/assets/videos/works/PRCEPTION%20(1).mp4" poster="/assets/images/works/PRCEPTION%20(1).jpg" muted loop playsinline preload="none" aria-label="Screen recording of the PRception website"></video></a>
+        </div>
+        <div class="wk-proj__info">
+          <div class="wk-proj__top"><span class="wk-proj__num">03 <i>/ 08</i></span><ul class="wk-proj__tags"><li>Product studio</li><li>Front-end</li><li>2025</li></ul></div>
+          <h2 class="wk-proj__title" id="p3">PRception</h2>
+          <p class="wk-proj__lead">The website for the product and engineering studio where I work as a software developer: the first thing prospective clients see before they speak to the team.</p>
+          <dl class="wk-proj__meta">
+            <div><dt>Role</dt><dd>Software developer, front-end</dd></div>
+            <div><dt>Services</dt><dd>Front-end build, interactions</dd></div>
+            <div><dt>Sector</dt><dd>Software &amp; product studio</dd></div>
+            <div><dt>Focus</dt><dd>Craft, performance, scale</dd></div>
+          </dl>
+          <a class="ab-link wk-proj__link" href="https://prception.in/" target="_blank" rel="noopener">Visit prception.in <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="wk-proj__story">
+          <div><h3>Challenge</h3><p>A studio's own site has to prove the quality of its work, so every interaction and load time is effectively part of the sales pitch.</p></div>
+          <div><h3>Approach</h3><p>Translated the studio's brand direction into clean, performant front-end code with deliberate micro-interactions and reusable sections.</p></div>
+          <div><h3>Outcome</h3><p>A polished studio site with a component structure that lets new projects and services be added without redesigning the pages around them.</p></div>
+        </div>
+      </article>
+      <article class="wk-proj" id="lynklead" data-index="3" aria-labelledby="p4">
+        <div class="wk-proj__media" data-cursor="Play">
+          <video data-src="/assets/videos/works/lynklead_video.mp4" poster="/assets/images/works/lynklead_video.jpg" muted loop playsinline preload="none" aria-label="Screen recording of the LynkLead website"></video>
+        </div>
+        <div class="wk-proj__info">
+          <div class="wk-proj__top"><span class="wk-proj__num">04 <i>/ 08</i></span><ul class="wk-proj__tags"><li>Landing page</li><li>Client</li><li>2025</li></ul></div>
+          <h2 class="wk-proj__title" id="p4">LynkLead</h2>
+          <p class="wk-proj__lead">A conversion-focused landing page for a growing brand that needed to look as confident as competitors with far bigger budgets.</p>
+          <dl class="wk-proj__meta">
+            <div><dt>Role</dt><dd>UI design &amp; development</dd></div>
+            <div><dt>Services</dt><dd>Landing page, conversion UX</dd></div>
+            <div><dt>Sector</dt><dd>Lead generation</dd></div>
+            <div><dt>Focus</dt><dd>One path to the call to action</dd></div>
+          </dl>
+          <a class="ab-link wk-proj__link" href="/contact/">Need a landing page? Let's talk <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="wk-proj__story">
+          <div><h3>Challenge</h3><p>Win attention and trust on a single page, competing visually with more established names in the same space.</p></div>
+          <div><h3>Approach</h3><p>Structured the page as one argument: hero message, proof, call to action. Motion is used sparingly to guide the eye without slowing the page down.</p></div>
+          <div><h3>Outcome</h3><p>A clean, focused page with a single conversion path and nothing on it that doesn't earn its place.</p></div>
+        </div>
+      </article>
+      <article class="wk-proj" id="leggo" data-index="4" aria-labelledby="p5">
+        <div class="wk-proj__media" data-cursor="Play">
+          <video data-src="/assets/videos/works/LEGGO.mp4" poster="/assets/images/works/LEGGO.jpg" muted loop playsinline preload="none" aria-label="Screen recording of the Leggo website"></video>
+        </div>
+        <div class="wk-proj__info">
+          <div class="wk-proj__top"><span class="wk-proj__num">05 <i>/ 08</i></span><ul class="wk-proj__tags"><li>Brand site</li><li>Motion</li><li>2026</li></ul></div>
+          <h2 class="wk-proj__title" id="p5">Leggo</h2>
+          <p class="wk-proj__lead">A playful brand that wanted its website to be fun to scroll through, without the personality getting in the way of usability or speed.</p>
+          <dl class="wk-proj__meta">
+            <div><dt>Role</dt><dd>Design &amp; development</dd></div>
+            <div><dt>Services</dt><dd>Scroll animation, web build</dd></div>
+            <div><dt>Sector</dt><dd>Consumer brand</dd></div>
+            <div><dt>Focus</dt><dd>Smooth on low-end phones</dd></div>
+          </dl>
+          <a class="ab-link wk-proj__link" href="/contact/">Want motion like this? Let's talk <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="wk-proj__story">
+          <div><h3>Challenge</h3><p>Heavy animation tends to make sites feel sluggish, especially on the mid-range phones most visitors actually use.</p></div>
+          <div><h3>Approach</h3><p>Designed scroll-driven reveals with a job each (attention, rhythm, tone) and animated only transform and opacity so the browser stays on the fast path.</p></div>
+          <div><h3>Outcome</h3><p>A site with real character in the scroll itself that still feels light, and respects visitors who turn on reduced motion.</p></div>
+        </div>
+      </article>
+      <article class="wk-proj" id="tealcore" data-index="5" aria-labelledby="p6">
+        <div class="wk-proj__media" data-cursor="Play">
+          <video data-src="/assets/videos/works/Tealcore.mp4" poster="/assets/images/works/Tealcore.jpg" muted loop playsinline preload="none" aria-label="Screen recording of the TealCore website"></video>
+        </div>
+        <div class="wk-proj__info">
+          <div class="wk-proj__top"><span class="wk-proj__num">06 <i>/ 08</i></span><ul class="wk-proj__tags"><li>Technical site</li><li>Client</li><li>2025</li></ul></div>
+          <h2 class="wk-proj__title" id="p6">TealCore</h2>
+          <p class="wk-proj__lead">A content-heavy technical website where a visitor needed to skim a lot of information and still come away understanding the value on offer.</p>
+          <dl class="wk-proj__meta">
+            <div><dt>Role</dt><dd>UX &amp; development</dd></div>
+            <div><dt>Services</dt><dd>Information architecture, build</dd></div>
+            <div><dt>Sector</dt><dd>Technology</dd></div>
+            <div><dt>Focus</dt><dd>Skimmable, still fast</dd></div>
+          </dl>
+          <a class="ab-link wk-proj__link" href="/contact/">Got a lot to say? Let's talk <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="wk-proj__story">
+          <div><h3>Challenge</h3><p>Dense technical detail that risked burying the key message, on pages that still had to load quickly.</p></div>
+          <div><h3>Approach</h3><p>Broke the content into clearly scoped sections with a strict heading hierarchy, so both readers and search engines can follow the structure at a glance.</p></div>
+          <div><h3>Outcome</h3><p>Long-form technical content that reads as calm and organised, on a lightweight build despite its volume.</p></div>
+        </div>
+      </article>
+      <article class="wk-proj" id="creo" data-index="6" aria-labelledby="p7">
+        <div class="wk-proj__media" data-cursor="Play">
+          <video data-src="/assets/videos/works/creo.mp4" poster="/assets/images/works/creo.jpg" muted loop playsinline preload="none" aria-label="Screen recording of the Creo website"></video>
+        </div>
+        <div class="wk-proj__info">
+          <div class="wk-proj__top"><span class="wk-proj__num">07 <i>/ 08</i></span><ul class="wk-proj__tags"><li>Creative brand</li><li>Design-led</li><li>2026</li></ul></div>
+          <h2 class="wk-proj__title" id="p7">Creo</h2>
+          <p class="wk-proj__lead">A bold creative identity that had to lead the website, without the layout turning into a statement piece that's hard to actually use.</p>
+          <dl class="wk-proj__meta">
+            <div><dt>Role</dt><dd>UI design &amp; development</dd></div>
+            <div><dt>Services</dt><dd>Typography, layout, motion</dd></div>
+            <div><dt>Sector</dt><dd>Creative services</dd></div>
+            <div><dt>Focus</dt><dd>Expressive but usable</dd></div>
+          </dl>
+          <a class="ab-link wk-proj__link" href="/contact/">Bold brand? Let's talk <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="wk-proj__story">
+          <div><h3>Challenge</h3><p>Balance a loud, confident brand with navigation and reading comfort, so the design impresses and the content still gets read.</p></div>
+          <div><h3>Approach</h3><p>Built the pages around large, expressive type and generous spacing, with smooth transitions added only where they reinforced the brand's confidence.</p></div>
+          <div><h3>Outcome</h3><p>A typography-led site that feels designed rather than decorated, and stays easy to move through.</p></div>
+        </div>
+      </article>
+      <article class="wk-proj" id="noble-brew" data-index="7" aria-labelledby="p8">
+        <div class="wk-proj__media" data-cursor="Play">
+          <video data-src="/assets/videos/works/noble%20brew.mp4" poster="/assets/images/works/noble%20brew.jpg" muted loop playsinline preload="none" aria-label="Screen recording of the Noble Brew website"></video>
+        </div>
+        <div class="wk-proj__info">
+          <div class="wk-proj__top"><span class="wk-proj__num">08 <i>/ 08</i></span><ul class="wk-proj__tags"><li>Brand website</li><li>Client</li><li>2026</li></ul></div>
+          <h2 class="wk-proj__title" id="p8">Noble Brew</h2>
+          <p class="wk-proj__lead">A warm, character-led brand that wanted a digital presence as considered as the product itself.</p>
+          <dl class="wk-proj__meta">
+            <div><dt>Role</dt><dd>Design &amp; development</dd></div>
+            <div><dt>Services</dt><dd>Art direction, web build</dd></div>
+            <div><dt>Sector</dt><dd>Food &amp; beverage brand</dd></div>
+            <div><dt>Focus</dt><dd>Mood without friction</dd></div>
+          </dl>
+          <a class="ab-link wk-proj__link" href="/contact/">Building a brand? Let's talk <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="wk-proj__story">
+          <div><h3>Challenge</h3><p>Carry a brand's warmth and personality on screen while keeping it simple for visitors to find what they came for.</p></div>
+          <div><h3>Approach</h3><p>Leaned into a warm palette and generous imagery for mood, with simple, predictable navigation underneath and images optimised so the richness doesn't cost load time.</p></div>
+          <div><h3>Outcome</h3><p>A brand-forward site that feels inviting from the first scroll and never gets in the visitor's way.</p></div>
+        </div>
+      </article>
+    </div>
 
-    <article class="workpage__project" id="prception">
-      <div class="workpage__project-text" data-reveal>
-        <div class="workpage__project-tags">
-          <span class="workpage__project-tag clay clay--lilac">Product Studio</span>
-          <span class="workpage__project-tag workpage__project-tag--outline">Software Development</span>
-        </div>
-        <div class="workpage__project-title-row">
-          <h2 class="workpage__project-title">PRception</h2>
-          <span class="workpage__project-year">2025</span>
-        </div>
-        <div class="workpage__project-columns">
-          <div>
-            <span class="workpage__project-key">Challenge</span>
-            <p>Represent the range and quality of a product studio's own work through its website, the first thing prospective clients see before ever speaking to the team.</p>
-          </div>
-          <div>
-            <span class="workpage__project-key">Solution</span>
-            <p>Translated the studio's brand direction into clean, performant front-end code, with deliberate interactions and a structure built to scale as the portfolio grows.</p>
-          </div>
-        </div>
-        <div class="workpage__project-highlights">
-          <div class="workpage__project-highlight">
-            <strong>Studio Site</strong>
-            <span>Front-end development for the team's own web presence</span>
-          </div>
-          <div class="workpage__project-highlight">
-            <strong>Built To Scale</strong>
-            <span>Structured to grow alongside the studio's portfolio</span>
-          </div>
-        </div>
-        <a class="workpage__project-link" href="https://prception.in/" target="_blank" rel="noopener">
-          Visit live site
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
-        </a>
-      </div>
-      <div class="workpage__project-media" data-reveal="pop">
-        <div class="workpage__project-thumb workpage__project-thumb--lilac">
-          <span class="deco workpage__project-accent workpage__project-accent--tl workpage__project-accent--lilac" aria-hidden="true">✺</span>
-          <video src="/assets/videos/works/PRCEPTION%20(1).mp4" poster="assets/images/works/PRCEPTION%20(1).jpg" preload="metadata" autoplay muted loop playsinline aria-label="PRception project preview"></video>
-          <span class="deco workpage__project-accent workpage__project-accent--br workpage__project-accent--lilac" aria-hidden="true">✦</span>
-        </div>
-      </div>
-    </article>
-
-    <article class="workpage__project" id="lynklead">
-      <div class="workpage__project-text" data-reveal>
-        <div class="workpage__project-tags">
-          <span class="workpage__project-tag clay clay--mint">Web Development</span>
-          <span class="workpage__project-tag workpage__project-tag--outline">Conversion-Focused</span>
-        </div>
-        <div class="workpage__project-title-row">
-          <h2 class="workpage__project-title">LynkLead</h2>
-          <span class="workpage__project-year">2025</span>
-        </div>
-        <div class="workpage__project-columns">
-          <div>
-            <span class="workpage__project-key">Challenge</span>
-            <p>Give a growing brand a confident first impression and a clear conversion path, competing visually with more established names.</p>
-          </div>
-          <div>
-            <span class="workpage__project-key">Solution</span>
-            <p>Structured the page around a single path — hero message, proof, call to action — using motion sparingly to guide attention without slowing the page down.</p>
-          </div>
-        </div>
-        <div class="workpage__project-highlights">
-          <div class="workpage__project-highlight">
-            <strong>Conversion-Focused</strong>
-            <span>One clear path from hero message to call-to-action</span>
-          </div>
-          <div class="workpage__project-highlight">
-            <strong>Lightweight Motion</strong>
-            <span>Subtle animation used only to guide attention</span>
-          </div>
-        </div>
-        <a class="workpage__project-link" href="/contact/">
-          Enquire about this project
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
-        </a>
-      </div>
-      <div class="workpage__project-media" data-reveal="pop">
-        <div class="workpage__project-thumb workpage__project-thumb--mint">
-          <span class="deco workpage__project-accent workpage__project-accent--tl workpage__project-accent--mint" aria-hidden="true">✦</span>
-          <video src="/assets/videos/works/lynklead_video.mp4" poster="assets/images/works/lynklead_video.jpg" preload="metadata" autoplay muted loop playsinline aria-label="LynkLead project preview"></video>
-          <span class="deco workpage__project-accent workpage__project-accent--br workpage__project-accent--mint" aria-hidden="true">✳</span>
-        </div>
-      </div>
-    </article>
-
-    <article class="workpage__project" id="leggo">
-      <div class="workpage__project-text" data-reveal>
-        <div class="workpage__project-tags">
-          <span class="workpage__project-tag clay clay--pink">Web Development</span>
-          <span class="workpage__project-tag workpage__project-tag--outline">Motion Design</span>
-        </div>
-        <div class="workpage__project-title-row">
-          <h2 class="workpage__project-title">Leggo</h2>
-          <span class="workpage__project-year">2026</span>
-        </div>
-        <div class="workpage__project-columns">
-          <div>
-            <span class="workpage__project-key">Challenge</span>
-            <p>Make a playful brand feel fun to scroll through, without letting personality get in the way of usability or speed.</p>
-          </div>
-          <div>
-            <span class="workpage__project-key">Solution</span>
-            <p>Designed scroll-driven reveals scoped to a purpose — attention, rhythm, tone — and tuned every animation to stay smooth even on lower-end devices.</p>
-          </div>
-        </div>
-        <div class="workpage__project-highlights">
-          <div class="workpage__project-highlight">
-            <strong>Scroll-Driven</strong>
-            <span>Motion and character built into the scroll itself</span>
-          </div>
-          <div class="workpage__project-highlight">
-            <strong>Performance-Tuned</strong>
-            <span>Playful, but never at the cost of speed</span>
-          </div>
-        </div>
-        <a class="workpage__project-link" href="/contact/">
-          Enquire about this project
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
-        </a>
-      </div>
-      <div class="workpage__project-media" data-reveal="pop">
-        <div class="workpage__project-thumb workpage__project-thumb--pink">
-          <span class="deco workpage__project-accent workpage__project-accent--tl workpage__project-accent--pink" aria-hidden="true">✳</span>
-          <video src="/assets/videos/works/LEGGO.mp4" poster="assets/images/works/LEGGO.jpg" preload="metadata" autoplay muted loop playsinline aria-label="Leggo project preview"></video>
-          <span class="deco workpage__project-accent workpage__project-accent--br workpage__project-accent--pink" aria-hidden="true">✦</span>
-        </div>
-      </div>
-    </article>
-
-    <article class="workpage__project" id="tealcore">
-      <div class="workpage__project-text" data-reveal>
-        <div class="workpage__project-tags">
-          <span class="workpage__project-tag clay clay--gold">Web Development</span>
-          <span class="workpage__project-tag workpage__project-tag--outline">Content-Heavy</span>
-        </div>
-        <div class="workpage__project-title-row">
-          <h2 class="workpage__project-title">TealCore</h2>
-          <span class="workpage__project-year">2025</span>
-        </div>
-        <div class="workpage__project-columns">
-          <div>
-            <span class="workpage__project-key">Challenge</span>
-            <p>Present a large amount of technical information clearly enough that a visitor could skim it and still understand the value on offer.</p>
-          </div>
-          <div>
-            <span class="workpage__project-key">Solution</span>
-            <p>Broke the content into clearly scoped sections with a consistent visual hierarchy, keeping the build lightweight despite the volume of content.</p>
-          </div>
-        </div>
-        <div class="workpage__project-highlights">
-          <div class="workpage__project-highlight">
-            <strong>Content-First</strong>
-            <span>Structured for skimmability across dense information</span>
-          </div>
-          <div class="workpage__project-highlight">
-            <strong>Still Fast</strong>
-            <span>Lightweight build despite the amount of content</span>
-          </div>
-        </div>
-        <a class="workpage__project-link" href="/contact/">
-          Enquire about this project
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
-        </a>
-      </div>
-      <div class="workpage__project-media" data-reveal="pop">
-        <div class="workpage__project-thumb workpage__project-thumb--gold">
-          <span class="deco workpage__project-accent workpage__project-accent--tl workpage__project-accent--gold" aria-hidden="true">✦</span>
-          <video src="/assets/videos/works/Tealcore.mp4" poster="assets/images/works/Tealcore.jpg" preload="metadata" autoplay muted loop playsinline aria-label="TealCore project preview"></video>
-          <span class="deco workpage__project-accent workpage__project-accent--br workpage__project-accent--gold" aria-hidden="true">✳</span>
-        </div>
-      </div>
-    </article>
-
-    <article class="workpage__project" id="creo">
-      <div class="workpage__project-text" data-reveal>
-        <div class="workpage__project-tags">
-          <span class="workpage__project-tag clay clay--lilac">Web Development</span>
-          <span class="workpage__project-tag workpage__project-tag--outline">Design-Led</span>
-        </div>
-        <div class="workpage__project-title-row">
-          <h2 class="workpage__project-title">Creo</h2>
-          <span class="workpage__project-year">2026</span>
-        </div>
-        <div class="workpage__project-columns">
-          <div>
-            <span class="workpage__project-key">Challenge</span>
-            <p>Let a bold creative identity lead the site without the layout becoming a statement piece that's hard to actually use.</p>
-          </div>
-          <div>
-            <span class="workpage__project-key">Solution</span>
-            <p>Built around large, expressive type and generous spacing, adding motion only where it reinforced the brand's confidence.</p>
-          </div>
-        </div>
-        <div class="workpage__project-highlights">
-          <div class="workpage__project-highlight">
-            <strong>Typography-Led</strong>
-            <span>Large, expressive type carries the design</span>
-          </div>
-          <div class="workpage__project-highlight">
-            <strong>Smooth Transitions</strong>
-            <span>Deliberate motion, never busy</span>
-          </div>
-        </div>
-        <a class="workpage__project-link" href="/contact/">
-          Enquire about this project
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
-        </a>
-      </div>
-      <div class="workpage__project-media" data-reveal="pop">
-        <div class="workpage__project-thumb workpage__project-thumb--lilac">
-          <span class="deco workpage__project-accent workpage__project-accent--tl workpage__project-accent--lilac" aria-hidden="true">✳</span>
-          <video src="/assets/videos/works/creo.mp4" poster="assets/images/works/creo.jpg" preload="metadata" autoplay muted loop playsinline aria-label="Creo project preview"></video>
-          <span class="deco workpage__project-accent workpage__project-accent--br workpage__project-accent--lilac" aria-hidden="true">✦</span>
-        </div>
-      </div>
-    </article>
-
-    <article class="workpage__project" id="noble-brew">
-      <div class="workpage__project-text" data-reveal>
-        <div class="workpage__project-tags">
-          <span class="workpage__project-tag clay clay--mint">Web Development</span>
-          <span class="workpage__project-tag workpage__project-tag--outline">Brand-Forward</span>
-        </div>
-        <div class="workpage__project-title-row">
-          <h2 class="workpage__project-title">Noble Brew</h2>
-          <span class="workpage__project-year">2026</span>
-        </div>
-        <div class="workpage__project-columns">
-          <div>
-            <span class="workpage__project-key">Challenge</span>
-            <p>Give a warm, character-led brand a digital presence that feels as considered as the product itself.</p>
-          </div>
-          <div>
-            <span class="workpage__project-key">Solution</span>
-            <p>Leaned into a warm palette and generous imagery to carry the brand's personality, keeping navigation simple underneath.</p>
-          </div>
-        </div>
-        <div class="workpage__project-highlights">
-          <div class="workpage__project-highlight">
-            <strong>Brand-Forward</strong>
-            <span>Warm palette and imagery carry the personality</span>
-          </div>
-          <div class="workpage__project-highlight">
-            <strong>Simple Navigation</strong>
-            <span>Never gets in the way of finding what visitors need</span>
-          </div>
-        </div>
-        <a class="workpage__project-link" href="/contact/">
-          Enquire about this project
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
-        </a>
-      </div>
-      <div class="workpage__project-media" data-reveal="pop">
-        <div class="workpage__project-thumb workpage__project-thumb--mint">
-          <span class="deco workpage__project-accent workpage__project-accent--tl workpage__project-accent--mint" aria-hidden="true">✺</span>
-          <video src="/assets/videos/works/noble%20brew.mp4" poster="assets/images/works/noble%20brew.jpg" preload="metadata" autoplay muted loop playsinline aria-label="Noble Brew project preview"></video>
-          <span class="deco workpage__project-accent workpage__project-accent--br workpage__project-accent--mint" aria-hidden="true">✦</span>
-        </div>
-      </div>
-    </article>
+    <nav class="wk-hud" aria-label="Case study navigation">
+      <span class="wk-hud__count"><b id="wkCount">01</b> / 08</span>
+      <ol class="wk-hud__dots" id="wkDots">
+        <li><button type="button" data-jump="0" aria-label="Go to Blackbox Learning"><span></span></button></li>
+        <li><button type="button" data-jump="1" aria-label="Go to Digital Mugavari"><span></span></button></li>
+        <li><button type="button" data-jump="2" aria-label="Go to PRception"><span></span></button></li>
+        <li><button type="button" data-jump="3" aria-label="Go to LynkLead"><span></span></button></li>
+        <li><button type="button" data-jump="4" aria-label="Go to Leggo"><span></span></button></li>
+        <li><button type="button" data-jump="5" aria-label="Go to TealCore"><span></span></button></li>
+        <li><button type="button" data-jump="6" aria-label="Go to Creo"><span></span></button></li>
+        <li><button type="button" data-jump="7" aria-label="Go to Noble Brew"><span></span></button></li>
+      </ol>
+      <span class="wk-hud__next" id="wkNext">Next: Digital Mugavari</span>
+    </nav>
 
   </div>
+</section>
 
-  <div class="workpage__cta" data-reveal>
-    <p class="workpage__cta-text">Got a project brewing of <span>your own</span>?</p>
-    <a class="workpage__cta-link" href="/contact/">
-      Let's talk
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+<!-- ============ 02 INDEX: filterable list / grid ============ -->
+<section class="wk-index" id="index" aria-labelledby="indexTitle">
+  <div class="ab-wrap">
+    <div class="ab-head ab-head--row">
+      <span class="sec-label"><span class="sec-label__num">(01)</span><span class="sec-label__line"></span><span class="sec-label__text">Index</span></span>
+      <h2 class="ab-head__title" id="indexTitle">Eight projects, <em>one</em> obsession: websites that actually work.</h2>
+    </div>
+
+    <div class="wk-controls">
+      <div class="wk-filters" role="group" aria-label="Filter projects by discipline">
+        <button type="button" class="wk-chip" data-filter="all" aria-pressed="true">All <sup>08</sup></button>
+        <button type="button" class="wk-chip" data-filter="web" aria-pressed="false">Web Development <sup>08</sup></button>
+        <button type="button" class="wk-chip" data-filter="uiux" aria-pressed="false">UI/UX Design <sup>06</sup></button>
+        <button type="button" class="wk-chip" data-filter="motion" aria-pressed="false">Motion <sup>03</sup></button>
+        <button type="button" class="wk-chip" data-filter="founder" aria-pressed="false">Founder-led <sup>01</sup></button>
+      </div>
+      <div class="wk-view" role="group" aria-label="Layout">
+        <button type="button" class="wk-view__btn" data-view="list" aria-pressed="true">List</button>
+        <button type="button" class="wk-view__btn" data-view="grid" aria-pressed="false">Grid</button>
+      </div>
+    </div>
+
+    <div class="wk-table__head" aria-hidden="true">
+      <span>Nº</span><span>Project</span><span>Discipline</span><span>Year</span>
+    </div>
+    <ol class="wk-table" id="wkTable">
+      <li class="wk-row" data-cat="web uiux founder" data-video="/assets/videos/works/blackbox.mp4" data-poster="/assets/images/works/blackbox.jpg">
+        <a href="#blackbox-learning">
+          <span class="wk-row__thumb"><img src="/assets/images/works/blackbox.jpg" width="1280" height="720" alt="Blackbox Learning edtech website" loading="lazy" decoding="async"></span>
+          <span class="wk-row__num">01</span>
+          <span class="wk-row__name">Blackbox Learning</span>
+          <span class="wk-row__disc">Edtech platform · Co-founded</span>
+          <span class="wk-row__year">2026</span>
+          <span class="wk-row__arrow" aria-hidden="true">↘</span>
+        </a>
+      </li>
+      <li class="wk-row" data-cat="web uiux" data-video="/assets/videos/works/digital%20mugavari.mp4" data-poster="/assets/images/works/digital%20mugavari.jpg">
+        <a href="#digital-mugavari">
+          <span class="wk-row__thumb"><img src="/assets/images/works/digital%20mugavari.jpg" width="1280" height="720" alt="Digital Mugavari business website" loading="lazy" decoding="async"></span>
+          <span class="wk-row__num">02</span>
+          <span class="wk-row__name">Digital Mugavari</span>
+          <span class="wk-row__disc">Business website · Identity</span>
+          <span class="wk-row__year">2025</span>
+          <span class="wk-row__arrow" aria-hidden="true">↘</span>
+        </a>
+      </li>
+      <li class="wk-row" data-cat="web motion" data-video="/assets/videos/works/PRCEPTION%20(1).mp4" data-poster="/assets/images/works/PRCEPTION%20(1).jpg">
+        <a href="#prception">
+          <span class="wk-row__thumb"><img src="/assets/images/works/PRCEPTION%20(1).jpg" width="1280" height="720" alt="PRception product studio website" loading="lazy" decoding="async"></span>
+          <span class="wk-row__num">03</span>
+          <span class="wk-row__name">PRception</span>
+          <span class="wk-row__disc">Product studio · Front-end</span>
+          <span class="wk-row__year">2025</span>
+          <span class="wk-row__arrow" aria-hidden="true">↘</span>
+        </a>
+      </li>
+      <li class="wk-row" data-cat="web uiux" data-video="/assets/videos/works/lynklead_video.mp4" data-poster="/assets/images/works/lynklead_video.jpg">
+        <a href="#lynklead">
+          <span class="wk-row__thumb"><img src="/assets/images/works/lynklead_video.jpg" width="1280" height="720" alt="LynkLead landing page" loading="lazy" decoding="async"></span>
+          <span class="wk-row__num">04</span>
+          <span class="wk-row__name">LynkLead</span>
+          <span class="wk-row__disc">Landing page · Conversion</span>
+          <span class="wk-row__year">2025</span>
+          <span class="wk-row__arrow" aria-hidden="true">↘</span>
+        </a>
+      </li>
+      <li class="wk-row" data-cat="web motion" data-video="/assets/videos/works/LEGGO.mp4" data-poster="/assets/images/works/LEGGO.jpg">
+        <a href="#leggo">
+          <span class="wk-row__thumb"><img src="/assets/images/works/LEGGO.jpg" width="1280" height="720" alt="Leggo scroll-animated brand website" loading="lazy" decoding="async"></span>
+          <span class="wk-row__num">05</span>
+          <span class="wk-row__name">Leggo</span>
+          <span class="wk-row__disc">Brand site · Scroll motion</span>
+          <span class="wk-row__year">2026</span>
+          <span class="wk-row__arrow" aria-hidden="true">↘</span>
+        </a>
+      </li>
+      <li class="wk-row" data-cat="web uiux" data-video="/assets/videos/works/Tealcore.mp4" data-poster="/assets/images/works/Tealcore.jpg">
+        <a href="#tealcore">
+          <span class="wk-row__thumb"><img src="/assets/images/works/Tealcore.jpg" width="1280" height="720" alt="TealCore technical website" loading="lazy" decoding="async"></span>
+          <span class="wk-row__num">06</span>
+          <span class="wk-row__name">TealCore</span>
+          <span class="wk-row__disc">Technical site · Content design</span>
+          <span class="wk-row__year">2025</span>
+          <span class="wk-row__arrow" aria-hidden="true">↘</span>
+        </a>
+      </li>
+      <li class="wk-row" data-cat="web uiux motion" data-video="/assets/videos/works/creo.mp4" data-poster="/assets/images/works/creo.jpg">
+        <a href="#creo">
+          <span class="wk-row__thumb"><img src="/assets/images/works/creo.jpg" width="1280" height="720" alt="Creo typography-led creative website" loading="lazy" decoding="async"></span>
+          <span class="wk-row__num">07</span>
+          <span class="wk-row__name">Creo</span>
+          <span class="wk-row__disc">Creative brand · Typography</span>
+          <span class="wk-row__year">2026</span>
+          <span class="wk-row__arrow" aria-hidden="true">↘</span>
+        </a>
+      </li>
+      <li class="wk-row" data-cat="web uiux" data-video="/assets/videos/works/noble%20brew.mp4" data-poster="/assets/images/works/noble%20brew.jpg">
+        <a href="#noble-brew">
+          <span class="wk-row__thumb"><img src="/assets/images/works/noble%20brew.jpg" width="1280" height="720" alt="Noble Brew brand website" loading="lazy" decoding="async"></span>
+          <span class="wk-row__num">08</span>
+          <span class="wk-row__name">Noble Brew</span>
+          <span class="wk-row__disc">Brand website · Art direction</span>
+          <span class="wk-row__year">2026</span>
+          <span class="wk-row__arrow" aria-hidden="true">↘</span>
+        </a>
+      </li>
+    </ol>
+    <p class="wk-table__status" id="wkStatus" aria-live="polite"></p>
+  </div>
+
+  <!-- video preview that trails the cursor over the list (desktop only) -->
+  <div class="wk-float" aria-hidden="true">
+    <img alt="" src="/assets/images/works/blackbox.jpg" decoding="async">
+    <video muted loop playsinline preload="none"></video>
+  </div>
+</section>
+
+<!-- ============ stats ============ -->
+<section class="ab-stats wk-stats" aria-label="At a glance">
+  <ul class="ab-stats__list">
+    <li class="ab-stat" data-reveal><b class="ab-stat__num" data-count="8">0</b><span>Case studies, start to launch</span></li>
+    <li class="ab-stat reveal-delay-sm" data-reveal><b class="ab-stat__num" data-count="2">0</b><span>Companies I'm building</span></li>
+    <li class="ab-stat reveal-delay-md" data-reveal><b class="ab-stat__num" data-count="6">0</b><span>Things every build ships with</span></li>
+    <li class="ab-stat reveal-delay-lg" data-reveal><b class="ab-stat__num" data-count="1">0</b><span>Person from Figma file to live site</span></li>
+  </ul>
+</section>
+
+<!-- ============ 03 EVERY BUILD ============ -->
+<section class="wk-craft" id="every-build" aria-labelledby="craftTitle">
+  <div class="ab-wrap">
+    <div class="ab-head ab-head--row">
+      <span class="sec-label"><span class="sec-label__num">(02)</span><span class="sec-label__line"></span><span class="sec-label__text">In every build</span></span>
+      <h2 class="ab-head__title" id="craftTitle">What every website <em>ships</em> with, whatever the brief.</h2>
+    </div>
+    <ul class="wk-craft__grid">
+      <li class="wk-craft__item" data-reveal>
+        <span class="wk-craft__num">01</span>
+        <h3>Built to load fast</h3>
+        <p>Compressed images and video, lazy loading, minimal JavaScript and tuned Core Web Vitals, because a slow site loses visitors before they read a word.</p>
+      </li>
+      <li class="wk-craft__item reveal-delay-sm" data-reveal>
+        <span class="wk-craft__num">02</span>
+        <h3>SEO from day one</h3>
+        <p>Semantic HTML, a clean heading structure, meta and Open Graph tags, schema.org structured data and a sitemap. Read <a href="/blog/build-fast-seo-friendly-portfolio-website/">how I build SEO-friendly sites</a>.</p>
+      </li>
+      <li class="wk-craft__item reveal-delay-md" data-reveal>
+        <span class="wk-craft__num">03</span>
+        <h3>Mobile-first</h3>
+        <p>Designed on the phone screen first, where most visitors in India arrive from Instagram, WhatsApp and Google, then scaled up to tablet and desktop.</p>
+      </li>
+      <li class="wk-craft__item" data-reveal>
+        <span class="wk-craft__num">04</span>
+        <h3>Accessible by default</h3>
+        <p>Readable contrast, keyboard navigation, descriptive alt text and reduced-motion support, so the site works for everyone who lands on it.</p>
+      </li>
+      <li class="wk-craft__item reveal-delay-sm" data-reveal>
+        <span class="wk-craft__num">05</span>
+        <h3>Motion with a purpose</h3>
+        <p>Animation in CSS, GSAP or Three.js only where it guides attention or adds character, never as decoration that slows the page down.</p>
+      </li>
+      <li class="wk-craft__item reveal-delay-md" data-reveal>
+        <span class="wk-craft__num">06</span>
+        <h3>A clean handover</h3>
+        <p>Readable code, documented structure and a walkthrough, so you can update content yourself or hand the project to any developer later.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 04 FAQ ============ -->
+<section class="ab-faq" id="faq" aria-labelledby="faqTitle">
+  <div class="ab-wrap ab-faq__inner">
+    <div class="ab-head">
+      <span class="sec-label"><span class="sec-label__num">(03)</span><span class="sec-label__line"></span><span class="sec-label__text">FAQ</span></span>
+      <h2 class="ab-head__title" id="faqTitle">Thinking about a <em>project?</em></h2>
+    </div>
+    <div class="ab-faq__list">
+      <details class="ab-faq__item" name="wkfaq" open>
+        <summary>What kind of web projects do you take on?<span aria-hidden="true"></span></summary>
+        <p>Marketing websites, landing pages, brand sites, edtech and startup websites, and product interfaces. I cover UI/UX design in Figma, front-end and full-stack development, and on-page SEO, either as one end-to-end engagement or as a single piece of it.</p>
+      </details>
+      <details class="ab-faq__item" name="wkfaq">
+        <summary>Do you work with clients outside Kerala?<span aria-hidden="true"></span></summary>
+        <p>Yes. Projects come from Kerala, across India and abroad, and the whole process runs remotely: calls, shared Figma files and staging links you can review on your own phone.</p>
+      </details>
+      <details class="ab-faq__item" name="wkfaq">
+        <summary>Are your websites SEO-friendly?<span aria-hidden="true"></span></summary>
+        <p>Every build ships with semantic HTML, fast load times, mobile-first layouts, descriptive meta tags, Open Graph tags, schema.org structured data and a sitemap, so search engines can read and rank the site from launch day.</p>
+      </details>
+      <details class="ab-faq__item" name="wkfaq">
+        <summary>How long does a website project take?<span aria-hidden="true"></span></summary>
+        <p>It depends on scope. A focused landing page moves much faster than a multi-page site with custom content and animation. After a short discovery call you get a timeline broken into design, build and launch milestones before any work starts.</p>
+      </details>
+      <details class="ab-faq__item" name="wkfaq">
+        <summary>Can you redesign my existing website?<span aria-hidden="true"></span></summary>
+        <p>Yes. A redesign starts with an audit of what the current site does well and where visitors drop off, then rebuilds the structure, design and performance while keeping the URLs and content that already rank.</p>
+      </details>
+      <details class="ab-faq__item" name="wkfaq">
+        <summary>Do you offer UI/UX design without development?<span aria-hidden="true"></span></summary>
+        <p>Yes. Design-only projects include user flows, wireframes, high-fidelity Figma screens, a component library and interactive prototypes, handed over in a form your developers can build from directly. More about how I work on the <a href="/about/">about page</a>.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 CTA ============ -->
+<section class="ab-cta" aria-labelledby="ctaTitle">
+  <p class="ab-cta__kicker">Nº 09 could be yours</p>
+  <h2 class="ab-cta__title" id="ctaTitle">
+    <a href="/contact/" class="ab-cta__link" data-cursor="Say hi">
+      <span class="ab-cta__row"><span>Your project</span></span>
+      <span class="ab-cta__row"><em>goes</em> <span>here.</span></span>
     </a>
+  </h2>
+  <div class="ab-cta__actions">
+    <a class="ab-btn" href="/contact/">Start a project <span aria-hidden="true">→</span></a>
+    <a class="ab-btn ab-btn--ghost" href="https://wa.me/916235574026?text=Hi%20Jeeshma%21%20I%27d%20like%20to%20get%20in%20touch%20about%20a%20project." target="_blank" rel="noopener">WhatsApp me</a>
   </div>
 </section>
 
@@ -512,12 +618,15 @@
 
 <div id="footer"></div>
 <div id="fab"></div>
+<div class="grain" aria-hidden="true"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
-<script src="/assets/js/smooth-scroll.js"></script>
-<script src="/assets/js/reveal.js"></script>
-<script src="/assets/js/navbar.js"></script>
-<script src="/assets/js/footer.js"></script>
-<script src="/assets/js/fab.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" defer></script>
+<script src="/assets/js/smooth-scroll.js" defer></script>
+<script src="/assets/js/reveal.js" defer></script>
+<script src="/assets/js/navbar.js" defer></script>
+<script src="/assets/js/footer.js" defer></script>
+<script src="/assets/js/fab.js" defer></script>
+<script src="/assets/js/about.js" defer></script>
+<script src="/assets/js/work.js" defer></script>
 </body>
 </html>

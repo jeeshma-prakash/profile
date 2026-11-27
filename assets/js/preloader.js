@@ -26,6 +26,21 @@
       loadedFrom = creepProgress(loadedAt - start);
     }
   }
+  // Finish once the DOM is parsed and the hero (LCP) image is ready, instead of
+  // waiting for window load (every font, CDN script and eager image), which
+  // kept the hero hidden and pushed out Largest Contentful Paint.
+  function heroReady(cb) {
+    var img = document.getElementById('heroPhoto');
+    if (!img || img.complete) return cb();
+    img.addEventListener('load', cb, { once: true });
+    img.addEventListener('error', cb, { once: true });
+  }
+  function onReady() { heroReady(markLoaded); }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', onReady, { once: true });
+  } else {
+    onReady();
+  }
   window.addEventListener('load', markLoaded);
   // safety net: never trap the visitor if a slow asset hangs the load event
   setTimeout(markLoaded, 8000);

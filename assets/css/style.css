@@ -478,10 +478,16 @@ html.lenis, html.lenis body { height: auto; }
 .role--s4 { font-size: 14.4vw; }
 
 /* flat poster colours with a gentle two-tone shade */
-.role--s1 { background: linear-gradient(178deg, #f75c2c 0%, #e33f10 100%); -webkit-background-clip: text; background-clip: text; }
-.role--s2 { background: linear-gradient(178deg, #f06ba8 0%, #d64486 100%); -webkit-background-clip: text; background-clip: text; }
-.role--s3 { background: linear-gradient(178deg, #f5a41f 0%, #dd8607 100%); -webkit-background-clip: text; background-clip: text; }
-.role--s4 { background: linear-gradient(178deg, #a968c2 0%, #8a4aa5 100%); -webkit-background-clip: text; background-clip: text; }
+.role--s1 { --role-fill: linear-gradient(178deg, #f75c2c 0%, #e33f10 100%); }
+.role--s2 { --role-fill: linear-gradient(178deg, #f06ba8 0%, #d64486 100%); }
+.role--s3 { --role-fill: linear-gradient(178deg, #f5a41f 0%, #dd8607 100%); }
+.role--s4 { --role-fill: linear-gradient(178deg, #a968c2 0%, #8a4aa5 100%); }
+
+/* Only the innermost fill span paints the colour. If the line or the letter
+   wrapper also carries a background-clip:text fill, Chromium paints a second
+   copy of the glyphs at their untransformed position, which shows up as a
+   ghost block behind the letters (most visibly the first one). */
+.hero__bgtext-line--role { background: none; }
 
 /* individual letters (created by JS): the outer span takes the 3D flip
    transform, the inner span owns the gradient text-clip fill. Chromium/WebKit
@@ -491,13 +497,13 @@ html.lenis, html.lenis body { height: auto; }
    flip. */
 .hero__bgtext-line--role .role-letter {
   display: inline-block;
-  background: inherit; /* forwards the role--sX gradient down to the fill span */
+  background: none;
   will-change: transform, opacity;
 }
 
 .hero__bgtext-line--role .role-letter-fill {
   display: inline-block;
-  background: inherit;
+  background: var(--role-fill);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

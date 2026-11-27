@@ -16,7 +16,8 @@ Jeeshma Prakash works across the stack — from interface design to backend arch
 ## Pages
 
 - [Portfolio home](https://jeeshma.prception.in/): full profile, work showcase, FAQ and contact form
-- [Work](https://jeeshma.prception.in/work/): every project as a full case study — challenge, approach and outcome
+- [About](https://jeeshma.prception.in/about/): story, process, principles, toolkit, ventures and FAQ
+- [Work](https://jeeshma.prception.in/work/): eight case studies (role, services, sector, challenge, approach, outcome), filterable by discipline, plus what every build ships with and a project FAQ
 - [Blog](https://jeeshma.prception.in/blog/): notes on web development, UI/UX design and startups
 - [Contact](https://jeeshma.prception.in/contact/): contact form, email, WhatsApp and socials
 - [Blackbox Learning](https://blackboxlearning.in/): Kerala's AI academy with hands-on training in Generative AI, Agentic AI and machine learning

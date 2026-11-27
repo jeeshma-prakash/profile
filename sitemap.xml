@@ -12,6 +12,16 @@
     </image:image>
   </url>
   <url>
+    <loc>https://jeeshma.prception.in/about/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://jeeshma.prception.in/assets/images/me.png</image:loc>
+      <image:title>About Jeeshma Prakash, Web Developer and UI/UX Designer in Kerala</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://jeeshma.prception.in/contact/</loc>
     <lastmod>2026-08-29</lastmod>
     <changefreq>monthly</changefreq>
@@ -31,8 +41,40 @@
   </url>
   <url>
     <loc>https://jeeshma.prception.in/work/</loc>
-    <lastmod>2026-08-29</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://jeeshma.prception.in/assets/images/works/blackbox.jpg</image:loc>
+      <image:title>Blackbox Learning edtech website by Jeeshma Prakash</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://jeeshma.prception.in/assets/images/works/digital%20mugavari.jpg</image:loc>
+      <image:title>Digital Mugavari business website</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://jeeshma.prception.in/assets/images/works/PRCEPTION%20(1).jpg</image:loc>
+      <image:title>PRception product studio website</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://jeeshma.prception.in/assets/images/works/lynklead_video.jpg</image:loc>
+      <image:title>LynkLead landing page</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://jeeshma.prception.in/assets/images/works/LEGGO.jpg</image:loc>
+      <image:title>Leggo scroll-animated brand website</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://jeeshma.prception.in/assets/images/works/Tealcore.jpg</image:loc>
+      <image:title>TealCore technical website</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://jeeshma.prception.in/assets/images/works/creo.jpg</image:loc>
+      <image:title>Creo typography-led creative website</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://jeeshma.prception.in/assets/images/works/noble%20brew.jpg</image:loc>
+      <image:title>Noble Brew brand website</image:title>
+    </image:image>
   </url>
 </urlset>
